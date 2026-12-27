@@ -42,4 +42,4 @@ Sans e-mail configuré, tout fonctionne : les demandes arrivent dans l'onglet R�
 - Textes de la page d'accueil : `public/js/site.js` (bloc `T`, français et anglais) et `public/index.html`.
 - Couleurs et mise en page : `public/css/site.css`.
 - Contenu de départ (carte, horaires, infos légales) : `src/defaults.js`. Il ne sert qu'au premier démarrage ; ensuite tout se gère dans `/admin`.
-- Photos fournies : `public/img`. Vidéo d'accueil : `public/video/terrasse.mp4`.
+- Photos fournies : `public/img`. Vidéo d'accueil : `public/video/accueil.mp4`.

@@ -25,13 +25,13 @@
       'hero.title': 'Une faim de marmotte, au pied des pistes.',
       'hero.lead': 'Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondues et raclette, pizzas le midi, crêpes et gaufres toute la journée.',
       'video.pause': 'Mettre la vidéo en pause', 'video.play': 'Lire la vidéo',
-      'house.title': "On déchausse, on s'installe, on se ressert.",
-      'house.p1': "Le Chardon Bleu, c'est le restaurant du front de neige. On y arrive skis aux pieds, on pose les gants sur la table et on commande ce qui fait du bien après une matinée dehors : une tartiflette qui sort du four, une fondue à partager, une crêpe au beurre avec le chocolat chaud.",
-      'house.p2': 'La maison a changé de mains et pris un surnom, la Marmotte Affamée. Elle veille sur une salle tout en bois de 45 couverts et sur une grande terrasse de 130 places, face aux pistes.',
+      'house.title': 'Une maison de famille, au pied des pistes.',
+      'house.p1': "Guillaume et Séverine ont repris le Chardon Bleu, sur le front de neige de Valmeinier 1800, et lui ont donné un surnom : la Marmotte Affamée. C'est un restaurant familial, où toute l'équipe vous reçoit comme à la maison, dans la bonne humeur.",
+      'house.p2': "Une bonne partie de la carte est faite maison, de la sauce reblochon du burger savoyard à la mousse au chocolat. On arrive skis aux pieds, on s'installe dans la salle tout en bois ou sur la grande terrasse face aux pistes, et on prend le temps.",
       'house.motto': 'Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.',
       'menu.title': 'La carte', 'menu.lead': "Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.",
       'menu.foot': 'La carte peut évoluer en cours de saison. Liste des allergènes consultable sur demande au bar.', 'menu.real': 'Touchez une page pour la lire en grand.', 'menu.text': 'Lire la carte en texte',
-      'photos.title': 'En photos et en vidéos', 'video.visit': 'Visite du restaurant, du bar au front de neige', 'video.terrace': 'La terrasse et ses parasols', 'menu.file': 'Ouvrir la carte en PDF',
+      'photos.title': 'En photos et en vidéos', 'video.visit': 'Visite du restaurant, de la cuisine au front de neige', 'video.terrace': 'La terrasse et ses parasols', 'menu.file': 'Ouvrir la carte en PDF',
       'hours.title': 'Horaires', 'hours.everyday': 'Ouvert tous les jours, de {a} à {b}', 'hours.week': 'Nos horaires cette semaine', 'hours.closed': 'Fermé',
       'reviews.google': '{r}/5 sur Google, plus de {n} avis', 'reviews.googleShort': '{r}/5 sur Google', 'reviews.trip': '{r}/5 sur Tripadvisor',
       'access.title': 'Nous trouver',
@@ -67,13 +67,13 @@
       'hero.title': 'Hungry as a marmot, at the foot of the slopes.',
       'hero.lead': 'A Savoyard restaurant on the snow front of Valmeinier 1800. Tartiflette, fondue and raclette, pizzas at lunchtime, crêpes and waffles all day.',
       'video.pause': 'Pause the video', 'video.play': 'Play the video',
-      'house.title': 'Boots off, sit down, have seconds.',
-      'house.p1': 'Le Chardon Bleu is the restaurant on the snow front. Ski up to the terrace, drop your gloves on the table and order what feels right after a morning outside: a tartiflette straight from the oven, a fondue to share, a butter crêpe with your hot chocolate.',
-      'house.p2': 'The house has new owners and a nickname, la Marmotte Affamée, the hungry marmot. She looks after a timber dining room that seats 45 and a large terrace for 130, facing the slopes.',
+      'house.title': 'A family place at the foot of the slopes.',
+      'house.p1': 'Guillaume and Séverine took over Le Chardon Bleu, on the snow front of Valmeinier 1800, and gave it a nickname: la Marmotte Affamée, the hungry marmot. It is a family-run restaurant where the whole team welcomes you like at home, in good spirits.',
+      'house.p2': 'A good part of the menu is homemade, from the reblochon sauce of the Savoyard burger to the chocolate mousse. Ski up to the door, settle in the timber dining room or on the large terrace facing the slopes, and take your time.',
       'house.motto': 'No diets here, just stretchy cheese and melting happiness.',
       'menu.title': 'The menu', 'menu.lead': 'Savoie recipes first, and something for everyone at the table.',
       'menu.foot': 'The menu may change during the season. Allergen list available on request at the bar.', 'menu.real': 'Tap a page to read it full size.', 'menu.text': 'Read the menu as text',
-      'photos.title': 'In photos and videos', 'video.visit': 'A walk through the restaurant, from the bar to the snow front', 'video.terrace': 'The terrace and its parasols', 'menu.file': 'Open the menu as a PDF',
+      'photos.title': 'In photos and videos', 'video.visit': 'A walk through the restaurant, from the kitchen to the snow front', 'video.terrace': 'The terrace and its parasols', 'menu.file': 'Open the menu as a PDF',
       'hours.title': 'Opening hours', 'hours.everyday': 'Open every day, from {a} to {b}', 'hours.week': 'Our hours this week', 'hours.closed': 'Closed',
       'reviews.google': '{r}/5 on Google, over {n} reviews', 'reviews.googleShort': '{r}/5 on Google', 'reviews.trip': '{r}/5 on Tripadvisor',
       'access.title': 'Find us',
@@ -236,7 +236,7 @@
   let lbIndex = 0;
   let lbSet = [];
   function renderGallery() {
-    const films = [['/video/visite.mp4', '/img/visite-poster.jpg', 'video.visit'], ['/video/ouverture-terrasse.mp4', '/img/ouverture-poster.jpg', 'video.terrace']]
+    const films = [['/video/visite-restaurant.mp4', '/img/visite-poster.jpg', 'video.visit'], ['/video/ouverture-parasols.mp4', '/img/ouverture-parasols-poster.jpg', 'video.terrace']]
       .map(([src, poster, label]) => el('div', { class: 'grid-video' }, el('video', { src, poster, controls: true, playsinline: true, muted: true, preload: 'none', 'aria-label': t(label) })));
     $('#gallery').replaceChildren(...films, ...site.gallery.map((g, i) => el('button', { class: 'grid-item', type: 'button', onclick: () => openLightbox(site.gallery, i) },
       el('img', { src: g.thumb || g.src, alt: g.alt || '', loading: 'lazy', decoding: 'async' }))));
