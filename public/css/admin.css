@@ -1,7 +1,7 @@
 /* Le Chardon Bleu — espace restaurateur */
 @font-face { font-family: "Zilla Slab"; src: url("/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --encre: #1f3a2d; --chardon: #2f6b4f; --pale: #d9e6dc; --neige: #f4ecdd; --blanc: #fffdf8; --fromage: #e0a82e; --gris: #6a5e52; --trait: #dccfb8; --rouge: #b3261e; --vert: #23774a; }
+:root { --encre: #17264a; --chardon: #3b5ea8; --pale: #dbe5f3; --neige: #f3f6fa; --blanc: #fff; --fromage: #e3ad3b; --gris: #55627a; --trait: #d3dcea; --rouge: #b3261e; --vert: #23774a; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font: 400 1rem/1.5 'Hanken Grotesk', system-ui, sans-serif; color: var(--encre); background: var(--neige); }
 h1, h2 { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
@@ -15,7 +15,7 @@ a { color: var(--chardon); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: 999px; border: 2px solid transparent; font: 600 .98rem/1.2 inherit; font-family: inherit; cursor: pointer; text-decoration: none; }
 .btn-main { background: var(--encre); color: var(--blanc); }
-.btn-main:hover { background: #2b4c3b; }
+.btn-main:hover { background: #25396b; }
 .btn-ok { background: var(--vert); color: var(--blanc); }
 .btn-quiet { border-color: var(--trait); background: var(--blanc); color: var(--encre); }
 .btn-quiet:hover { border-color: var(--encre); }

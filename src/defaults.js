@@ -182,12 +182,5 @@ module.exports = {
     { src: '/img/tartare-1400.jpg', thumb: '/img/tartare-700.jpg', alt: 'Tartare de bœuf, frites et salade' },
     { src: '/img/bar-1400.jpg', thumb: '/img/bar-700.jpg', alt: 'Le bar du Chardon Bleu' },
     { src: '/img/equipe-1400.jpg', thumb: '/img/equipe-700.jpg', alt: "L'équipe au bar, gilets aux couleurs de la maison" },
-    { src: '/img/parasol-700.jpg', thumb: '/img/parasol-700.jpg', alt: 'Le parasol de la terrasse, aux couleurs de la Marmotte Affamée' },
-    { src: '/img/front-de-neige-700.jpg', thumb: '/img/front-de-neige-700.jpg', alt: 'Les salons de la terrasse, face au front de neige' },
-    { src: '/img/terrasse-salons-700.jpg', thumb: '/img/terrasse-salons-700.jpg', alt: "L'arrivée sur la terrasse, entre les chalets" },
-    { src: '/img/salle-service-700.jpg', thumb: '/img/salle-service-700.jpg', alt: 'La salle un midi de pleine saison' },
-    { src: '/img/terrasse-couverte-700.jpg', thumb: '/img/terrasse-couverte-700.jpg', alt: 'La terrasse couverte et ses chaises rouges' },
-    { src: '/img/comptoir-700.jpg', thumb: '/img/comptoir-700.jpg', alt: 'Derrière le comptoir, pendant le service' },
-    { src: '/img/entree-terrasse-700.jpg', thumb: '/img/entree-terrasse-700.jpg', alt: "L'entrée de la terrasse vitrée" },
   ],
 };

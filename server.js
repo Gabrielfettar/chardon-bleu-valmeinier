@@ -62,11 +62,7 @@ if ((getSetting('content_version') || 1) < 2) {
   setSetting('content_version', 2);
 }
 if (getSetting('content_version') < 3) {
-  // Photos tirées des vidéos : ajoutées à la galerie existante
-  const gallery = getSetting('gallery');
-  const have = new Set(gallery.map((g) => g.src));
-  for (const g of defaults.gallery) if (!have.has(g.src) && /-(700)\.jpg$/.test(g.src) && !g.src.includes('1400')) gallery.push(g);
-  setSetting('gallery', gallery);
+  // Emplacement pour la vraie carte (PDF ou photos)
   const info = getSetting('info');
   if (!info.menuFiles) info.menuFiles = [];
   setSetting('info', info);
@@ -76,6 +72,12 @@ if (getSetting('content_version') < 3) {
   for (const c of menu) { for (const k of ['title', 'note', 'titleEn', 'noteEn']) c[k] = fix(c[k]); for (const it of c.items) { it.name = fix(it.name); it.desc = fix(it.desc); } }
   setSetting('menu', menu);
   setSetting('content_version', 3);
+}
+if (getSetting('content_version') < 4) {
+  // Les images extraites des vidéos sont retirées de la galerie
+  const stills = ['parasol', 'terrasse-salons', 'terrasse-couverte', 'front-de-neige', 'salle-service', 'comptoir', 'entree-terrasse'].map((n) => `/img/${n}-700.jpg`);
+  setSetting('gallery', getSetting('gallery').filter((g) => !stills.includes(g.src)));
+  setSetting('content_version', 4);
 }
 
 // ───────────────────────── Mot de passe admin

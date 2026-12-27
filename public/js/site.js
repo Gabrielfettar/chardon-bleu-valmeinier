@@ -30,8 +30,8 @@
       'house.p2': 'La maison a changé de mains et pris un surnom, la Marmotte Affamée. Elle veille sur une salle tout en bois de 45 couverts et sur une grande terrasse de 130 places, face aux pistes.',
       'house.motto': 'Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.',
       'menu.title': 'La carte', 'menu.lead': "Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.",
-      'menu.foot': 'Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.', 'menu.hint': 'Faites défiler les feuilles de la carte.',
-      'photos.title': 'En photos et en vidéos', 'video.visit': 'Visite du restaurant, du bar au front de neige', 'video.terrace': 'La terrasse et ses parasols', 'menu.file': 'Voir la vraie carte',
+      'menu.foot': 'Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.', 'menu.real': "La carte telle qu'elle est affichée au restaurant. Touchez-la pour l'agrandir.", 'menu.text': 'Lire la carte en texte',
+      'photos.title': 'En photos et en vidéos', 'video.visit': 'Visite du restaurant, du bar au front de neige', 'video.terrace': 'La terrasse et ses parasols', 'menu.file': 'Ouvrir la carte (PDF)',
       'hours.title': 'Horaires', 'hours.everyday': 'Ouvert tous les jours, de {a} à {b}', 'hours.week': 'Nos horaires cette semaine', 'hours.closed': 'Fermé',
       'reviews.google': '{r}/5 sur Google, plus de {n} avis', 'reviews.googleShort': '{r}/5 sur Google', 'reviews.trip': '{r}/5 sur Tripadvisor',
       'access.title': 'Nous trouver',
@@ -72,8 +72,8 @@
       'house.p2': 'The house has new owners and a nickname, la Marmotte Affamée, the hungry marmot. She looks after a timber dining room that seats 45 and a large terrace for 130, facing the slopes.',
       'house.motto': 'No diets here, just stretchy cheese and melting happiness.',
       'menu.title': 'The menu', 'menu.lead': 'Savoie recipes first, and something for everyone at the table.',
-      'menu.foot': 'The menu is indicative and may change during the season. Allergen list available on request.', 'menu.hint': 'Swipe through the menu sheets.',
-      'photos.title': 'In photos and videos', 'video.visit': 'A walk through the restaurant, from the bar to the snow front', 'video.terrace': 'The terrace and its parasols', 'menu.file': 'See the full menu',
+      'menu.foot': 'The menu is indicative and may change during the season. Allergen list available on request.', 'menu.real': 'The menu as it is displayed at the restaurant. Tap it to enlarge.', 'menu.text': 'Read the menu as text',
+      'photos.title': 'In photos and videos', 'video.visit': 'A walk through the restaurant, from the bar to the snow front', 'video.terrace': 'The terrace and its parasols', 'menu.file': 'Open the menu (PDF)',
       'hours.title': 'Opening hours', 'hours.everyday': 'Open every day, from {a} to {b}', 'hours.week': 'Our hours this week', 'hours.closed': 'Closed',
       'reviews.google': '{r}/5 on Google, over {n} reviews', 'reviews.googleShort': '{r}/5 on Google', 'reviews.trip': '{r}/5 on Tripadvisor',
       'access.title': 'Find us',
@@ -209,15 +209,26 @@
 
   function renderMenu() {
     const files = site.info.menuFiles || [];
-    $('#menu-files').replaceChildren(...files.map((f) => el('a', { class: 'btn', href: f.src, target: '_blank', rel: 'noopener', text: f.label || t('menu.file') })));
+    const isImage = (f) => /\.(jpe?g|png|webp)$/i.test(f.src);
+    const pages = files.filter(isImage);
+    $('#menu-files').replaceChildren(...files.filter((f) => !isImage(f)).map((f) => el('a', { class: 'btn', href: f.src, target: '_blank', rel: 'noopener', text: f.label || t('menu.file') })));
+    // Les pages envoyées depuis l'admin remplacent la photo du panneau
+    $('#menu-photo').hidden = pages.length > 0;
+    $('#menu-pages').replaceChildren(...pages.map((f) => {
+      const b = el('button', { class: 'menu-photo', type: 'button' }, el('img', { src: f.src, alt: f.label || 'La carte du Chardon Bleu', loading: 'lazy' }));
+      b.addEventListener('click', () => showImage(f.src, f.label || '', true));
+      return b;
+    }));
     const cats = site.menu.filter((c) => c.items && c.items.length);
+    $('#menu-summary').replaceChildren(...cats.map((c) => {
+      const note = lang === 'en' && c.noteEn ? c.noteEn : c.note;
+      return el('li', {}, el('strong', { text: lang === 'en' && c.titleEn ? c.titleEn : c.title }), note ? el('span', { text: note }) : null);
+    }));
     $('#menu-sheets').replaceChildren(...cats.map((c) => {
       const note = lang === 'en' && c.noteEn ? c.noteEn : c.note;
-      return el('article', { class: 'sheet' },
-        el('span', { class: 'logo-mark sheet-logo', 'aria-hidden': 'true' }),
+      return el('section', { class: 'menu-cat' },
         el('h3', { text: lang === 'en' && c.titleEn ? c.titleEn : c.title }),
-        note ? el('p', { class: 'sheet-note', text: note }) : null,
-        el('hr', { class: 'sheet-rule' }),
+        note ? el('p', { class: 'menu-note', text: note }) : null,
         el('ul', {}, c.items.map((it) => el('li', { class: 'menu-item' },
           el('div', { class: 'menu-line' }, el('span', { class: 'menu-name', text: it.name }), it.price ? el('span', { class: 'menu-dots' }) : null, it.price ? el('span', { class: 'menu-price', text: it.price }) : null),
           it.desc ? el('p', { class: 'menu-desc', text: it.desc }) : null))));
@@ -234,8 +245,12 @@
   function openLightbox(i) {
     lbIndex = (i + site.gallery.length) % site.gallery.length;
     const g = site.gallery[lbIndex];
-    $('#lb-img').src = g.src; $('#lb-img').alt = g.alt || ''; $('#lb-cap').textContent = g.alt || '';
-    const box = $('#lightbox'); if (!box.open) box.showModal();
+    showImage(g.src, g.alt, false);
+  }
+  function showImage(src, alt, single) {
+    $('#lb-img').src = src; $('#lb-img').alt = alt || ''; $('#lb-cap').textContent = alt || '';
+    $('#lb-prev').hidden = single; $('#lb-next').hidden = single;
+    const box = $('#lightbox'); box.dataset.single = single ? '1' : ''; if (!box.open) box.showModal();
   }
 
   function renderHours() {
@@ -370,7 +385,8 @@
   $('#lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
   $('#lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
   box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1); if (e.key === 'ArrowRight') openLightbox(lbIndex + 1); });
+  box.addEventListener('keydown', (e) => { if (box.dataset.single) return; if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1); if (e.key === 'ArrowRight') openLightbox(lbIndex + 1); });
+  $('#menu-photo').addEventListener('click', () => { const i = $('#menu-photo img'); showImage(i.dataset.full || i.src, i.alt, true); });
 
   $('#lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; store.set('cb-lang', lang); renderAll(); });
 

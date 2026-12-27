@@ -12,7 +12,7 @@
 <meta property="og:image" content="{{SITE_URL}}/img/marmotte-enseigne-1400.jpg">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#1F3A2D">
+<meta name="theme-color" content="#17264A">
 <link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="preload" href="/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,11 +84,23 @@
   <div class="menu-head">
     <h2 data-i18n="menu.title">La carte</h2>
     <p data-i18n="menu.lead">Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.</p>
-    <div class="menu-files" id="menu-files"></div>
   </div>
-  <p class="menu-hint" data-i18n="menu.hint">Faites défiler les feuilles de la carte.</p>
-  <div class="menu-sheets" id="menu-sheets"></div>
-  <p class="menu-foot" data-i18n="menu.foot">Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.</p>
+  <div class="menu-real">
+    <div class="menu-visual">
+      <button class="menu-photo" id="menu-photo" type="button"><img src="/img/carte-panneau-800.jpg" data-full="/img/carte-panneau.jpg" width="832" height="962" loading="lazy" alt="La carte du Chardon Bleu, affichée à l'entrée du restaurant"></button>
+      <div class="menu-pages" id="menu-pages"></div>
+    </div>
+    <div class="menu-side">
+      <p class="menu-real-text" data-i18n="menu.real">La carte telle qu'elle est affichée au restaurant. Touchez-la pour l'agrandir.</p>
+      <div class="menu-files" id="menu-files"></div>
+      <ul class="menu-summary" id="menu-summary"></ul>
+      <details class="menu-text">
+        <summary data-i18n="menu.text">Lire la carte en texte</summary>
+        <div class="menu-list" id="menu-sheets"></div>
+        <p class="menu-foot" data-i18n="menu.foot">Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
 <section class="photos" id="photos">
