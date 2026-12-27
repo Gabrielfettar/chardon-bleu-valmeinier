@@ -18,11 +18,14 @@ const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH |
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const SITE_URL = (process.env.SITE_URL || 'https://chardon-bleu-valmeinier.com').replace(/\/$/, '');
 const PROD = process.env.NODE_ENV === 'production' || !!process.env.RAILWAY_ENVIRONMENT;
+console.log(`[boot] Node ${process.version}, port ${PORT}, données dans ${DATA_DIR}`);
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+console.log('[boot] dossier de données prêt');
 
 // ───────────────────────── Base de données
-const db = new Database(path.join(DATA_DIR, 'chardon-bleu.db'));
-db.pragma('journal_mode = WAL');
+const db = new Database(path.join(DATA_DIR, 'chardon-bleu.db'), { timeout: 8000 });
+console.log('[boot] base ouverte');
+try { db.pragma('journal_mode = WAL'); } catch (err) { console.error('[boot] WAL indisponible, journal classique :', err.message); }
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
@@ -467,4 +470,5 @@ const purge = () => db.prepare('DELETE FROM reservations WHERE date < ?').run(ad
 purge();
 setInterval(purge, 24 * 3600e3).unref();
 
-app.listen(PORT, () => console.log(`Le Chardon Bleu : http://localhost:${PORT}  (admin : /admin)`));
+process.on('uncaughtException', (err) => { console.error('[fatal]', err); process.exit(1); });
+app.listen(PORT, '0.0.0.0', () => console.log(`[boot] Le Chardon Bleu écoute sur le port ${PORT} (admin : /admin)`));
