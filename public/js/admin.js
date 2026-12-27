@@ -181,7 +181,26 @@
   let openCat = 0;
   function viewMenu() {
     const menu = state.menu;
+    const info = state.info; info.menuFiles = info.menuFiles || [];
+    const saveFiles = guard(async (done) => { const out = await api('/settings/info', { method: 'PUT', body: state.info }); state.info = out.value; toast(done); render(); });
+    const pickMenu = el('input', { type: 'file', accept: 'application/pdf,image/jpeg,image/png,image/webp', multiple: true, class: 'hide', onchange: guard(async (e) => {
+      const files = [...e.target.files]; if (!files.length) return;
+      toast('Envoi en cours…');
+      for (const file of files) {
+        const fd = new FormData();
+        if (file.type === 'application/pdf') fd.append('photo', file, 'carte.pdf'); else fd.append('photo', await shrink(file, 2400), 'carte.jpg');
+        const out = await api('/upload', { method: 'POST', raw: fd });
+        info.menuFiles.push({ src: out.src, label: info.menuFiles.length ? `Voir la carte (${info.menuFiles.length + 1})` : 'Voir la vraie carte' });
+      }
+      await saveFiles('Carte envoyée');
+    }) });
     return el('div', {},
+      section('La vraie carte, en PDF ou en photos', 'Le fichier de la carte du restaurant. Sur le site, un bouton permet de l’ouvrir, au-dessus de la carte détaillée.',
+        info.menuFiles.length ? info.menuFiles.map((f, k) => el('div', { class: 'row closure' },
+          el('a', { href: f.src, target: '_blank', rel: 'noopener', text: 'Ouvrir le fichier' }),
+          el('input', { type: 'text', value: f.label || '', 'aria-label': 'Texte du bouton', placeholder: 'Texte du bouton', onchange: (e) => { f.label = e.target.value; saveFiles('Texte du bouton enregistré'); } }),
+          el('button', { class: 'link bad', type: 'button', text: 'Retirer', onclick: () => { if (confirm('Retirer ce fichier du site ?')) { info.menuFiles.splice(k, 1); saveFiles('Fichier retiré'); } } }))) : el('p', { class: 'empty', text: 'Aucun fichier pour le moment.' }),
+        el('div', { class: 'row' }, pickMenu, el('button', { class: 'btn btn-main', type: 'button', text: 'Envoyer la carte (PDF ou photos)', onclick: () => pickMenu.click() }))),
       el('p', { class: 'muted', text: 'Laissez le prix vide pour ne pas l’afficher. Une rubrique sans plat n’apparaît pas sur le site.' }),
       menu.map((c, i) => el('section', { class: 'card cat' },
         el('div', { class: 'cat-head' },
@@ -211,10 +230,10 @@
 
   // ───────── Photos
   const saveGallery = guard(async (done) => { const out = await api('/settings/gallery', { method: 'PUT', body: state.gallery }); state.gallery = out.value; toast(done); render(); });
-  const shrink = (file) => new Promise((resolve, reject) => {
+  const shrink = (file, max = 1600) => new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);

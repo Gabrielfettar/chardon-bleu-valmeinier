@@ -112,3 +112,5 @@ input:focus, textarea:focus { outline: 3px solid var(--pale); border-color: var(
   .day-sum { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+.row.closure input { flex: 1; min-width: 12rem; }

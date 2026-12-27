@@ -1,7 +1,8 @@
 'use strict';
 // Pages légales, générées à partir des infos saisies dans l'admin (onglet Infos).
 
-const page = (title, body) => `<!doctype html>
+const typo = (html) => html.replace(/'/g, '’').replace(/ ([?!:;])/g, '\u00a0$1');
+const page = (title, rawBody) => { const body = typo(rawBody); return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -18,7 +19,7 @@ ${body}
 <p><a href="/">Revenir à l'accueil</a></p>
 </main>
 </body>
-</html>`;
+</html>`; };
 
 exports.mentions = (info, esc) => {
   const l = info.legal || {};

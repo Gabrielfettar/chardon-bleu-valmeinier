@@ -20,7 +20,7 @@
   const T = {
     fr: {
       skip: 'Aller à la carte',
-      'nav.house': 'La maison', 'nav.menu': 'La carte', 'nav.photos': 'Photos', 'nav.hours': 'Horaires et accès', 'nav.toggle': 'Menu',
+      'nav.house': 'La maison', 'nav.menu': 'La carte', 'nav.photos': 'Photos et vidéos', 'nav.hours': 'Horaires et accès', 'nav.toggle': 'Menu',
       'cta.book': 'Réserver une table', 'cta.menu': 'Voir la carte',
       'hero.title': 'Une faim de marmotte, au pied des pistes.',
       'hero.lead': 'Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondues et raclette, pizzas le midi, crêpes et gaufres toute la journée.',
@@ -31,7 +31,7 @@
       'house.motto': 'Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.',
       'menu.title': 'La carte', 'menu.lead': "Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.",
       'menu.foot': 'Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.', 'menu.hint': 'Faites défiler les feuilles de la carte.',
-      'photos.title': "Dans l'assiette et autour",
+      'photos.title': 'En photos et en vidéos', 'video.visit': 'Visite du restaurant, du bar au front de neige', 'video.terrace': 'La terrasse et ses parasols', 'menu.file': 'Voir la vraie carte',
       'hours.title': 'Horaires', 'hours.everyday': 'Ouvert tous les jours, de {a} à {b}', 'hours.week': 'Nos horaires cette semaine', 'hours.closed': 'Fermé',
       'reviews.google': '{r}/5 sur Google, plus de {n} avis', 'reviews.googleShort': '{r}/5 sur Google', 'reviews.trip': '{r}/5 sur Tripadvisor',
       'access.title': 'Nous trouver',
@@ -62,7 +62,7 @@
     },
     en: {
       skip: 'Skip to the menu',
-      'nav.house': 'The house', 'nav.menu': 'Menu', 'nav.photos': 'Photos', 'nav.hours': 'Opening hours', 'nav.toggle': 'Menu',
+      'nav.house': 'The house', 'nav.menu': 'Menu', 'nav.photos': 'Photos and videos', 'nav.hours': 'Opening hours', 'nav.toggle': 'Menu',
       'cta.book': 'Book a table', 'cta.menu': 'See the menu',
       'hero.title': 'Hungry as a marmot, at the foot of the slopes.',
       'hero.lead': 'A Savoyard restaurant on the snow front of Valmeinier 1800. Tartiflette, fondue and raclette, pizzas at lunchtime, crêpes and waffles all day.',
@@ -73,7 +73,7 @@
       'house.motto': 'No diets here, just stretchy cheese and melting happiness.',
       'menu.title': 'The menu', 'menu.lead': 'Savoie recipes first, and something for everyone at the table.',
       'menu.foot': 'The menu is indicative and may change during the season. Allergen list available on request.', 'menu.hint': 'Swipe through the menu sheets.',
-      'photos.title': 'On the plate and around it',
+      'photos.title': 'In photos and videos', 'video.visit': 'A walk through the restaurant, from the bar to the snow front', 'video.terrace': 'The terrace and its parasols', 'menu.file': 'See the full menu',
       'hours.title': 'Opening hours', 'hours.everyday': 'Open every day, from {a} to {b}', 'hours.week': 'Our hours this week', 'hours.closed': 'Closed',
       'reviews.google': '{r}/5 on Google, over {n} reviews', 'reviews.googleShort': '{r}/5 on Google', 'reviews.trip': '{r}/5 on Tripadvisor',
       'access.title': 'Find us',
@@ -109,7 +109,8 @@
   };
   let lang = store.get('cb-lang') || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
   if (!T[lang]) lang = 'fr';
-  const t = (key, vars = {}) => (T[lang][key] ?? T.fr[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  const typo = (s) => (lang === 'fr' ? s.replace(/'/g, '’').replace(/ ([?!:;])/g, '\u00a0$1') : s.replace(/'/g, '’'));
+  const t = (key, vars = {}) => typo(T[lang][key] ?? T.fr[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
   // ───────── Dates et heures
   const pad = (n) => String(n).padStart(2, '0');
@@ -207,6 +208,8 @@
   }
 
   function renderMenu() {
+    const files = site.info.menuFiles || [];
+    $('#menu-files').replaceChildren(...files.map((f) => el('a', { class: 'btn', href: f.src, target: '_blank', rel: 'noopener', text: f.label || t('menu.file') })));
     const cats = site.menu.filter((c) => c.items && c.items.length);
     $('#menu-sheets').replaceChildren(...cats.map((c) => {
       const note = lang === 'en' && c.noteEn ? c.noteEn : c.note;
@@ -223,7 +226,9 @@
 
   let lbIndex = 0;
   function renderGallery() {
-    $('#gallery').replaceChildren(...site.gallery.map((g, i) => el('button', { class: 'grid-item', type: 'button', onclick: () => openLightbox(i) },
+    const films = [['/video/visite.mp4', '/img/visite-poster.jpg', 'video.visit'], ['/video/ouverture-terrasse.mp4', '/img/ouverture-poster.jpg', 'video.terrace']]
+      .map(([src, poster, label]) => el('div', { class: 'grid-video' }, el('video', { src, poster, controls: true, playsinline: true, muted: true, preload: 'none', 'aria-label': t(label) })));
+    $('#gallery').replaceChildren(...films, ...site.gallery.map((g, i) => el('button', { class: 'grid-item', type: 'button', onclick: () => openLightbox(i) },
       el('img', { src: g.thumb || g.src, alt: g.alt || '', loading: 'lazy', decoding: 'async' }))));
   }
   function openLightbox(i) {
@@ -356,6 +361,7 @@
 
   $('#map-load').addEventListener('click', () => {
     const { lat, lng } = site.info; const dx = 0.012; const dy = 0.007;
+    $('#map').classList.add('is-loaded');
     $('#map').replaceChildren(el('iframe', { title: 'OpenStreetMap', loading: 'lazy', src: `https://www.openstreetmap.org/export/embed.html?bbox=${lng - dx}%2C${lat - dy}%2C${lng + dx}%2C${lat + dy}&layer=mapnik&marker=${lat}%2C${lng}` }));
   });
 

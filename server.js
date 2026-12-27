@@ -61,6 +61,22 @@ if ((getSetting('content_version') || 1) < 2) {
   setSetting('info', info);
   setSetting('content_version', 2);
 }
+if (getSetting('content_version') < 3) {
+  // Photos tirées des vidéos : ajoutées à la galerie existante
+  const gallery = getSetting('gallery');
+  const have = new Set(gallery.map((g) => g.src));
+  for (const g of defaults.gallery) if (!have.has(g.src) && /-(700)\.jpg$/.test(g.src) && !g.src.includes('1400')) gallery.push(g);
+  setSetting('gallery', gallery);
+  const info = getSetting('info');
+  if (!info.menuFiles) info.menuFiles = [];
+  setSetting('info', info);
+  // Apostrophes typographiques dans la carte
+  const menu = getSetting('menu');
+  const fix = (v) => (typeof v === 'string' ? v.replace(/'/g, '’') : v);
+  for (const c of menu) { for (const k of ['title', 'note', 'titleEn', 'noteEn']) c[k] = fix(c[k]); for (const it of c.items) { it.name = fix(it.name); it.desc = fix(it.desc); } }
+  setSetting('menu', menu);
+  setSetting('content_version', 3);
+}
 
 // ───────────────────────── Mot de passe admin
 const hashPassword = (pw, salt = crypto.randomBytes(16).toString('hex')) =>
@@ -351,6 +367,12 @@ admin.put('/settings/:key', (req, res) => {
     }
   }
   if ((key === 'menu' || key === 'gallery') && !Array.isArray(value)) return bad('Format inattendu.');
+  if (key === 'info') {
+    const kept = new Set((value.menuFiles || []).map((f) => f.src));
+    for (const old of getSetting('info').menuFiles || []) {
+      if (old.src.startsWith('/media/') && !kept.has(old.src)) fs.rm(path.join(UPLOAD_DIR, path.basename(old.src)), { force: true }, () => {});
+    }
+  }
   if (key === 'gallery') {
     // Supprime du disque les photos envoyées qui ne sont plus dans la galerie
     const kept = new Set(value.map((g) => g.src));
@@ -402,17 +424,17 @@ admin.get('/reservations.csv', (req, res) => {
   res.send('\ufeff' + [cols.join(';'), ...rows.map((r) => cols.map((c) => esc(r[c])).join(';'))].join('\r\n'));
 });
 
-const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
+const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'application/pdf': '.pdf' };
 const upload = multer({
   storage: multer.diskStorage({
     destination: UPLOAD_DIR,
     filename: (req, file, cb) => cb(null, crypto.randomBytes(10).toString('hex') + EXT[file.mimetype]),
   }),
-  limits: { fileSize: 8 * 1024 * 1024 },
+  limits: { fileSize: 20 * 1024 * 1024 },
   fileFilter: (req, file, cb) => cb(null, !!EXT[file.mimetype]),
 });
 admin.post('/upload', upload.single('photo'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'invalid', message: 'Envoyez une image JPEG, PNG ou WebP de moins de 8 Mo.' });
+  if (!req.file) return res.status(400).json({ error: 'invalid', message: 'Envoyez une image (JPEG, PNG, WebP) ou un PDF de moins de 20 Mo.' });
   res.json({ ok: true, src: `/media/${req.file.filename}` });
 });
 admin.post('/password', (req, res) => {
@@ -471,7 +493,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
 }));
 app.use((req, res) => res.status(404).type('html').send(legal.notFound(esc)));
 app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
-  if (err instanceof multer.MulterError) return res.status(400).json({ error: 'invalid', message: 'Image trop lourde (8 Mo maximum).' });
+  if (err instanceof multer.MulterError) return res.status(400).json({ error: 'invalid', message: 'Fichier trop lourd (20 Mo maximum).' });
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'invalid' });
   console.error(err);
   res.status(500).json({ error: 'server' });
