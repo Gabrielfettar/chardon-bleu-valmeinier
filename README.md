@@ -14,7 +14,7 @@ ADMIN_PASSWORD="un-mot-de-passe-solide" npm start
 ```
 
 Puis ouvrir http://localhost:3000 (site) et http://localhost:3000/admin (espace restaurateur).
-Node.js 20 ou plus récent.
+Node.js 22.
 
 ## Variables d'environnement
 
