@@ -1,10 +1,10 @@
 /* Le Chardon Bleu — espace restaurateur */
-@font-face { font-family: 'Gloock'; src: url('/fonts/gloock-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Zilla Slab"; src: url("/fonts/zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { --encre: #14233b; --chardon: #4b66b0; --pale: #dfe6f5; --neige: #f3f6fa; --blanc: #fff; --fromage: #f4b62c; --gris: #55627a; --trait: #cfd8e6; --rouge: #b3261e; --vert: #23774a; }
+:root { --encre: #1f3a2d; --chardon: #2f6b4f; --pale: #d9e6dc; --neige: #f4ecdd; --blanc: #fffdf8; --fromage: #e0a82e; --gris: #6a5e52; --trait: #dccfb8; --rouge: #b3261e; --vert: #23774a; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font: 400 1rem/1.5 'Hanken Grotesk', system-ui, sans-serif; color: var(--encre); background: var(--neige); }
-h1, h2 { font-family: 'Gloock', Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0; }
+h1, h2 { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; }
 h2 { font-size: 1.45rem; }
 p { margin: 0 0 .8rem; }
 a { color: var(--chardon); }
@@ -15,7 +15,7 @@ a { color: var(--chardon); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: 999px; border: 2px solid transparent; font: 600 .98rem/1.2 inherit; font-family: inherit; cursor: pointer; text-decoration: none; }
 .btn-main { background: var(--encre); color: var(--blanc); }
-.btn-main:hover { background: #22375a; }
+.btn-main:hover { background: #2b4c3b; }
 .btn-ok { background: var(--vert); color: var(--blanc); }
 .btn-quiet { border-color: var(--trait); background: var(--blanc); color: var(--encre); }
 .btn-quiet:hover { border-color: var(--encre); }
@@ -36,7 +36,7 @@ input:focus, textarea:focus { outline: 3px solid var(--pale); border-color: var(
 
 .bar { position: sticky; top: 0; z-index: 10; background: var(--encre); color: var(--blanc); }
 .bar-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem max(1rem, calc((100% - 62rem) / 2)) .3rem; }
-.brand { font: 400 1.3rem 'Gloock', Georgia, serif; }
+.brand { font: 700 1.3rem 'Zilla Slab', Georgia, serif; }
 .bar-links { display: flex; gap: 1rem; align-items: center; }
 .bar-links a, .bar-links .link { color: #d7e0ee; font-size: .92rem; }
 .tabs { display: flex; gap: .2rem; overflow-x: auto; padding: 0 max(.6rem, calc((100% - 62.8rem) / 2)); scrollbar-width: none; }
@@ -68,7 +68,7 @@ input:focus, textarea:focus { outline: 3px solid var(--pale); border-color: var(
 .res.is-pending { border-left-color: var(--fromage); }
 .res.is-confirmed { border-left-color: var(--vert); }
 .res.is-declined, .res.is-cancelled { opacity: .7; }
-.res-time { font: 400 1.5rem/1.2 'Gloock', Georgia, serif; }
+.res-time { font: 700 1.5rem/1.2 'Zilla Slab', Georgia, serif; }
 .res-name { margin: 0 0 .2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; }
 .res-contact { margin: 0 0 .4rem; display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
 .res-msg { margin: 0 0 .5rem; color: var(--gris); }

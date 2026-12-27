@@ -8,11 +8,11 @@ const page = (title, body) => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Le Chardon Bleu, Valmeinier</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body class="plain">
-<header class="plain-head"><a class="wordmark" href="/"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></a></header>
+<header class="plain-head"><a class="wordmark" href="/"><span class="logo-mark" aria-hidden="true"></span><span class="wordmark-text"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></span></a></header>
 <main class="plain-main prose">
 ${body}
 <p><a href="/">Revenir à l'accueil</a></p>

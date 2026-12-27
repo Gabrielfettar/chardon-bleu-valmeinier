@@ -52,6 +52,16 @@ const setSetting = (key, value) =>
 const CONTENT_KEYS = ['info', 'hours', 'booking', 'menu', 'gallery'];
 for (const key of CONTENT_KEYS) if (getSetting(key) === undefined) setSetting(key, defaults[key]);
 
+// Mises à jour du contenu déjà enregistré (ne touche que ce qui n'a pas été modifié dans l'admin)
+if ((getSetting('content_version') || 1) < 2) {
+  const info = getSetting('info');
+  if (info.facebook === 'https://www.facebook.com/valmeinierchardonbleu') info.facebook = '';
+  if (info.address2 === 'Front de neige, Valmeinier 1800') info.address2 = defaults.info.address2;
+  if (!info.reviews) info.reviews = defaults.info.reviews;
+  setSetting('info', info);
+  setSetting('content_version', 2);
+}
+
 // ───────────────────────── Mot de passe admin
 const hashPassword = (pw, salt = crypto.randomBytes(16).toString('hex')) =>
   `${salt}:${crypto.scryptSync(pw, salt, 64).toString('hex')}`;
@@ -425,7 +435,7 @@ function jsonLd(site) {
   return {
     '@context': 'https://schema.org', '@type': 'Restaurant',
     name: `${info.name} ${info.byline}`, url: SITE_URL, telephone: info.phone,
-    image: `${SITE_URL}/img/marmotte-enseigne-1400.jpg`,
+    image: `${SITE_URL}/img/marmotte-enseigne-1400.jpg`, logo: `${SITE_URL}/img/logo.png`,
     servesCuisine: ['Savoyarde', 'Française', 'Pizza', 'Crêperie'],
     acceptsReservations: 'True',
     address: { '@type': 'PostalAddress', streetAddress: info.address1, postalCode: info.postal, addressLocality: info.city, addressCountry: 'FR' },
@@ -433,6 +443,8 @@ function jsonLd(site) {
     openingHoursSpecification: hours.week.flatMap((d, i) => (d.closed ? [] : (d.ranges || []).map((g) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[i], opens: g.from, closes: g.to })))),
     hasMenu: { '@type': 'Menu', hasMenuSection: menu.map((c) => ({ '@type': 'MenuSection', name: c.title, hasMenuItem: c.items.map((it) => ({ '@type': 'MenuItem', name: it.name })) })) },
     sameAs: [info.facebook, info.instagram, info.tripadvisor].filter(Boolean),
+    ...(Number(String((info.reviews || {}).googleRating || '').replace(',', '.')) && Number((info.reviews || {}).googleCount)
+      ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(info.reviews.googleRating).replace(',', '.'), bestRating: '5', reviewCount: String(info.reviews.googleCount) } } : {}),
   };
 }
 const indexTpl = () => fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');

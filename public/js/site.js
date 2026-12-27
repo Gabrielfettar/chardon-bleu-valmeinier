@@ -22,7 +22,7 @@
       skip: 'Aller à la carte',
       'nav.house': 'La maison', 'nav.menu': 'La carte', 'nav.photos': 'Photos', 'nav.hours': 'Horaires et accès', 'nav.toggle': 'Menu',
       'cta.book': 'Réserver une table', 'cta.menu': 'Voir la carte',
-      'hero.title': 'Du fromage qui file, au pied des pistes.',
+      'hero.title': 'Une faim de marmotte, au pied des pistes.',
       'hero.lead': 'Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondues et raclette, pizzas le midi, crêpes et gaufres toute la journée.',
       'video.pause': 'Mettre la vidéo en pause', 'video.play': 'Lire la vidéo',
       'house.title': "On déchausse, on s'installe, on se ressert.",
@@ -30,9 +30,10 @@
       'house.p2': 'La maison a changé de mains et pris un surnom, la Marmotte Affamée. Elle veille sur une salle tout en bois de 45 couverts et sur une grande terrasse de 130 places, face aux pistes.',
       'house.motto': 'Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.',
       'menu.title': 'La carte', 'menu.lead': "Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.",
-      'menu.foot': 'Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.',
+      'menu.foot': 'Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.', 'menu.hint': 'Faites défiler les feuilles de la carte.',
       'photos.title': "Dans l'assiette et autour",
-      'hours.title': 'Horaires', 'hours.everyday': 'Tous les jours', 'hours.closed': 'Fermé', 'hours.today': "aujourd'hui",
+      'hours.title': 'Horaires', 'hours.everyday': 'Ouvert tous les jours, de {a} à {b}', 'hours.week': 'Nos horaires cette semaine', 'hours.closed': 'Fermé',
+      'reviews.google': '{r}/5 sur Google, plus de {n} avis', 'reviews.googleShort': '{r}/5 sur Google', 'reviews.trip': '{r}/5 sur Tripadvisor',
       'access.title': 'Nous trouver',
       'access.p': 'Au cœur de Valmeinier 1800, sur le front de neige : depuis les pistes, on arrive directement sur la terrasse. Parking à proximité.',
       'access.route': "Ouvrir l'itinéraire", 'access.map': 'Afficher la carte',
@@ -63,7 +64,7 @@
       skip: 'Skip to the menu',
       'nav.house': 'The house', 'nav.menu': 'Menu', 'nav.photos': 'Photos', 'nav.hours': 'Opening hours', 'nav.toggle': 'Menu',
       'cta.book': 'Book a table', 'cta.menu': 'See the menu',
-      'hero.title': 'Melted cheese, right at the foot of the slopes.',
+      'hero.title': 'Hungry as a marmot, at the foot of the slopes.',
       'hero.lead': 'A Savoyard restaurant on the snow front of Valmeinier 1800. Tartiflette, fondue and raclette, pizzas at lunchtime, crêpes and waffles all day.',
       'video.pause': 'Pause the video', 'video.play': 'Play the video',
       'house.title': 'Boots off, sit down, have seconds.',
@@ -71,9 +72,10 @@
       'house.p2': 'The house has new owners and a nickname, la Marmotte Affamée, the hungry marmot. She looks after a timber dining room that seats 45 and a large terrace for 130, facing the slopes.',
       'house.motto': 'No diets here, just stretchy cheese and melting happiness.',
       'menu.title': 'The menu', 'menu.lead': 'Savoie recipes first, and something for everyone at the table.',
-      'menu.foot': 'The menu is indicative and may change during the season. Allergen list available on request.',
+      'menu.foot': 'The menu is indicative and may change during the season. Allergen list available on request.', 'menu.hint': 'Swipe through the menu sheets.',
       'photos.title': 'On the plate and around it',
-      'hours.title': 'Opening hours', 'hours.everyday': 'Every day', 'hours.closed': 'Closed', 'hours.today': 'today',
+      'hours.title': 'Opening hours', 'hours.everyday': 'Open every day, from {a} to {b}', 'hours.week': 'Our hours this week', 'hours.closed': 'Closed',
+      'reviews.google': '{r}/5 on Google, over {n} reviews', 'reviews.googleShort': '{r}/5 on Google', 'reviews.trip': '{r}/5 on Tripadvisor',
       'access.title': 'Find us',
       'access.p': 'In the heart of Valmeinier 1800, on the snow front: from the slopes you ski straight to the terrace. Parking nearby.',
       'access.route': 'Get directions', 'access.map': 'Show the map',
@@ -161,7 +163,19 @@
     $('#address').replaceChildren(el('strong', { text: info.name }), `${info.address1}`, el('br'), `${info.address2}`, el('br'), `${info.postal} ${info.city}`);
     $('#maps-link').href = info.googleMaps || `https://www.google.com/maps/search/?api=1&query=${info.lat},${info.lng}`;
     $('#foot-address').replaceChildren(...[`${info.address1}`, el('br'), `${info.address2}`, el('br'), `${info.postal} ${info.city}`, el('br'), el('a', { href: telHref(), text: tel() }), info.email ? el('a', { href: `mailto:${info.email}`, text: info.email }) : null].filter(Boolean));
-    const socials = [['Facebook', info.facebook], ['Instagram', info.instagram], ['Tripadvisor', info.tripadvisor], ['Google Maps', info.googleMaps]].filter(([, u]) => u);
+    const rv = info.reviews || {};
+    const num = (v) => Number(String(v || '').replace(',', '.')) || 0;
+    const rating = (v) => (lang === 'fr' ? String(v).replace('.', ',') : String(v).replace(',', '.'));
+    const box = $('#reviews');
+    box.hidden = !num(rv.googleRating);
+    if (num(rv.googleRating)) {
+      box.href = info.googleMaps || '#';
+      $('#reviews-stars').style.setProperty('--fill', `${Math.min(100, (num(rv.googleRating) / 5) * 100).toFixed(1)}%`);
+      $('#reviews-text').textContent = rv.googleCount ? t('reviews.google', { r: rating(rv.googleRating), n: rv.googleCount }) : t('reviews.googleShort', { r: rating(rv.googleRating) });
+    }
+    const socials = [['Facebook', info.facebook], ['Instagram', info.instagram],
+      [num(rv.tripRating) ? t('reviews.trip', { r: rating(rv.tripRating) }) : 'Tripadvisor', info.tripadvisor],
+      [num(rv.googleRating) ? $('#reviews-text').textContent : 'Google Maps', info.googleMaps]].filter(([, u]) => u);
     $('#foot-social').replaceChildren(...socials.map(([name, url]) => el('a', { href: url, target: '_blank', rel: 'noopener', text: name })));
   }
 
@@ -192,33 +206,19 @@
     set(false, t('status.closed'));
   }
 
-  let menuIndex = 0;
   function renderMenu() {
     const cats = site.menu.filter((c) => c.items && c.items.length);
-    if (menuIndex >= cats.length) menuIndex = 0;
-    const title = (c) => (lang === 'en' && c.titleEn ? c.titleEn : c.title);
-    const tabs = cats.map((c, i) => el('button', {
-      class: 'menu-tab', type: 'button', role: 'tab', id: `menu-tab-${i}`, 'aria-selected': String(i === menuIndex), 'aria-controls': 'menu-panel', tabindex: i === menuIndex ? '0' : '-1', text: title(c),
-      onclick: () => { menuIndex = i; renderMenu(); },
-      onkeydown: (e) => {
-        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (!d) return;
-        e.preventDefault(); menuIndex = (i + d + cats.length) % cats.length; renderMenu(); $(`#menu-tab-${menuIndex}`).focus();
-      },
+    $('#menu-sheets').replaceChildren(...cats.map((c) => {
+      const note = lang === 'en' && c.noteEn ? c.noteEn : c.note;
+      return el('article', { class: 'sheet' },
+        el('span', { class: 'logo-mark sheet-logo', 'aria-hidden': 'true' }),
+        el('h3', { text: lang === 'en' && c.titleEn ? c.titleEn : c.title }),
+        note ? el('p', { class: 'sheet-note', text: note }) : null,
+        el('hr', { class: 'sheet-rule' }),
+        el('ul', {}, c.items.map((it) => el('li', { class: 'menu-item' },
+          el('div', { class: 'menu-line' }, el('span', { class: 'menu-name', text: it.name }), it.price ? el('span', { class: 'menu-dots' }) : null, it.price ? el('span', { class: 'menu-price', text: it.price }) : null),
+          it.desc ? el('p', { class: 'menu-desc', text: it.desc }) : null))));
     }));
-    $('#menu-tabs').replaceChildren(...tabs);
-    const c = cats[menuIndex];
-    const panel = $('#menu-panel');
-    if (!c) { panel.replaceChildren(); return; }
-    panel.setAttribute('aria-labelledby', `menu-tab-${menuIndex}`);
-    const note = lang === 'en' && c.noteEn ? c.noteEn : c.note;
-    panel.replaceChildren(
-      el('h3', { text: title(c) }),
-      el('p', { class: 'menu-note', text: note || '' }),
-      el('ul', { class: 'menu-items' }, c.items.map((it) => el('li', { class: 'menu-item' },
-        el('div', { class: 'menu-line' }, el('span', { class: 'menu-name', text: it.name }), it.price ? el('span', { class: 'menu-dots' }) : null, it.price ? el('span', { class: 'menu-price', text: it.price }) : null),
-        it.desc ? el('p', { class: 'menu-desc', text: it.desc }) : null))),
-    );
   }
 
   let lbIndex = 0;
@@ -236,14 +236,23 @@
   function renderHours() {
     const { week, closures = [], note = {} } = site.hours;
     const now = parisNow();
-    const label = (d) => (d.closed || !(d.ranges || []).length ? t('hours.closed') : d.ranges.map((g) => `${fmtTime(g.from)} – ${fmtTime(g.to)}`).join(lang === 'fr' ? ' et ' : ' and '));
-    const labels = week.map(label);
-    const body = $('#hours-table tbody');
-    if (labels.every((l) => l === labels[0])) {
-      body.replaceChildren(el('tr', {}, el('th', { scope: 'row', text: t('hours.everyday') }), el('td', { text: labels[0] })));
-    } else {
-      body.replaceChildren(...labels.map((l, i) => el('tr', { class: i === weekday(now.date) ? 'is-today' : '' }, el('th', { scope: 'row', 'data-today': t('hours.today'), text: dayName(i) }), el('td', { text: l }))));
-    }
+    const open = (d) => !d.closed && (d.ranges || []).length;
+    const key = (d) => (open(d) ? d.ranges.map((g) => `${g.from}-${g.to}`).join('+') : 'x');
+    const same = week.every((d) => key(d) === key(week[0]));
+    const head = $('#hours-headline');
+    if (same && open(week[0]) && week[0].ranges.length === 1) {
+      const [before, after] = t('hours.everyday', { a: '\u0001', b: '\u0002' }).split('\u0001');
+      const [mid, end] = after.split('\u0002');
+      head.replaceChildren(before, el('strong', { text: fmtTime(week[0].ranges[0].from) }), mid, el('strong', { text: fmtTime(week[0].ranges[0].to) }), end);
+    } else head.replaceChildren(t('hours.week'));
+    const short = (i) => { const n = new Intl.DateTimeFormat(locale(), { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + i))).replace('.', ''); return n[0].toUpperCase() + n.slice(1); };
+    $('#hours-week').replaceChildren(...week.map((d, i) => {
+      const today = i === weekday(now.date);
+      const shut = !open(d) || dayInfo(addDays(now.date, (i - weekday(now.date) + 7) % 7)).closed;
+      const times = shut ? [t('hours.closed')] : d.ranges.flatMap((g) => [fmtTime(g.from), fmtTime(g.to)]);
+      return el('li', { class: `${today ? 'is-today' : ''}${shut ? ' is-closed' : ''}`, 'aria-current': today ? 'date' : null, 'aria-label': `${dayName(i)} : ${shut ? t('hours.closed') : d.ranges.map((g) => `${fmtTime(g.from)} – ${fmtTime(g.to)}`).join(', ')}` },
+        el('span', { class: 'day', 'aria-hidden': 'true', text: short(i) }), times.map((x) => el('span', { class: 'time', 'aria-hidden': 'true', text: x })));
+    }));
     $('#hours-note').textContent = (lang === 'en' && note.en ? note.en : note.fr) || '';
     const upcoming = closures.filter((c) => (c.to || c.from) >= now.date).sort((a, b) => a.from.localeCompare(b.from));
     const d = (date) => fmtDate(date, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -334,13 +343,8 @@
   }
 
   // ───────── Fil de fromage, barre mobile, menu, carte, visionneuse
-  const thread = $('.thread');
   const dock = $('#dock');
   function onScroll() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
-    thread.style.setProperty('--thread', `${(p * 100).toFixed(2)}%`);
-    thread.style.setProperty('--thread-on', p > 0.004 ? 1 : 0);
     const book = $('#reserver').getBoundingClientRect();
     dock.classList.toggle('is-on', scrollY > innerHeight * 0.6 && book.top > innerHeight * 0.75);
   }

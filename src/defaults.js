@@ -10,15 +10,17 @@ module.exports = {
     phone: '04 79 59 20 89',
     email: '',
     address1: '65 chemin de Pré Aynard',
-    address2: 'Front de neige, Valmeinier 1800',
+    address2: 'Le Balcon des Islettes, front de neige de Valmeinier 1800',
     postal: '73450',
     city: 'Valmeinier',
     lat: 45.174857,
     lng: 6.493897,
     announcement: { active: false, fr: '', en: '' },
-    facebook: 'https://www.facebook.com/valmeinierchardonbleu',
+    facebook: '',
     instagram: '',
     tripadvisor: '',
+    // Avis affichés sur le site : note sur 5 et nombre d'avis arrondi (« plus de 500 avis »)
+    reviews: { googleRating: '4,2', googleCount: '500', tripRating: '' },
     googleMaps:
       'https://www.google.com/maps/search/?api=1&query=Le%20Chardon%20Bleu%20Valmeinier&query_place_id=ChIJlXLOcgyKiUcR8nncvWKxrYc',
     legal: {

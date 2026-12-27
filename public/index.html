@@ -8,27 +8,26 @@
 <link rel="canonical" href="{{SITE_URL}}/">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="Le Chardon Bleu, restaurant savoyard à Valmeinier 1800">
-<meta property="og:description" content="Du fromage qui file, au pied des pistes. Réservez votre table pour le soir.">
+<meta property="og:description" content="Une faim de marmotte, au pied des pistes. Réservez votre table pour le soir.">
 <meta property="og:image" content="{{SITE_URL}}/img/marmotte-enseigne-1400.jpg">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:locale" content="fr_FR">
-<meta name="theme-color" content="#14233B">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1F3A2D">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="preload" href="/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <!--JSONLD-->
 </head>
 <body>
 <a class="skip" href="#carte" data-i18n="skip">Aller à la carte</a>
-<div class="thread" aria-hidden="true"><span class="thread-line"></span><span class="thread-drop"></span></div>
 
 <div class="announce" id="announce" hidden></div>
 
 <header class="top" id="top">
   <a class="wordmark" href="#accueil" aria-label="Le Chardon Bleu, accueil">
-    <span class="wordmark-name">Le Chardon Bleu</span>
-    <span class="wordmark-by">by La Marmotte Affamée</span>
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="wordmark-text"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></span>
   </a>
   <nav class="nav" id="nav" aria-label="Navigation principale">
     <a href="#maison" data-i18n="nav.house">La maison</a>
@@ -47,32 +46,23 @@
 <main>
 <section class="hero" id="accueil">
   <div class="hero-text">
-    <h1 data-i18n="hero.title">Du fromage qui file, au pied des pistes.</h1>
+    <h1 data-i18n="hero.title">Une faim de marmotte, au pied des pistes.</h1>
     <p class="hero-lead" data-i18n="hero.lead">Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondues et raclette, pizzas le midi, crêpes et gaufres toute la journée.</p>
     <div class="hero-cta">
       <a class="btn btn-cheese" href="#reserver" data-i18n="cta.book">Réserver une table</a>
       <a class="btn btn-ghost" href="#carte" data-i18n="cta.menu">Voir la carte</a>
     </div>
-    <p class="status" id="status" aria-live="polite"><span class="status-dot"></span><span id="status-text"></span></p>
+    <div class="hero-meta">
+      <p class="status" id="status" aria-live="polite"><span class="status-dot"></span><span id="status-text"></span></p>
+      <a class="reviews" id="reviews" href="#" target="_blank" rel="noopener" hidden><span class="stars" id="reviews-stars" aria-hidden="true"></span><span class="reviews-text" id="reviews-text"></span></a>
+    </div>
   </div>
   <div class="hero-media">
-    <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="/img/terrasse-poster.jpg" aria-label="La terrasse du Chardon Bleu et le front de neige de Valmeinier">
+    <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="/img/terrasse-poster.jpg" aria-label="Visite du Chardon Bleu : le bar, la salle, la terrasse couverte et le front de neige">
       <source src="/video/terrasse.mp4" type="video/mp4">
     </video>
     <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false"><span data-i18n="video.pause">Mettre la vidéo en pause</span></button>
-    <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><path id="stamp-arc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-      <circle cx="100" cy="100" r="97" class="stamp-disc"/>
-      <circle cx="100" cy="100" r="90" class="stamp-ring"/>
-      <circle cx="100" cy="100" r="56" class="stamp-ring"/>
-      <text class="stamp-text"><textPath href="#stamp-arc" startOffset="0" textLength="452">SPÉCIALITÉS SAVOYARDES • CRÊPES • FRONT DE NEIGE 1800 •</textPath></text>
-      <g class="stamp-thistle" transform="translate(100 96)">
-        <path d="M0,-34 L5,-20 L16,-30 L13,-15 L28,-18 L18,-7 L31,0 L17,3 L23,16 L10,11 L0,10 L-10,11 L-23,16 L-17,3 L-31,0 L-18,-7 L-28,-18 L-13,-15 L-16,-30 L-5,-20 Z"/>
-        <path d="M-9,10 Q0,26 9,10 Z"/>
-        <path d="M-1.6,20 h3.2 v22 h-3.2 z"/>
-        <path d="M0,34 q-12,-2 -15,-12 q11,0 15,8 z M0,38 q12,-2 15,-12 q-11,0 -15,8 z"/>
-      </g>
-    </svg>
+    <div class="hero-badge" aria-hidden="true"><span class="logo-mark"></span></div>
   </div>
 </section>
 
@@ -84,8 +74,9 @@
     <p class="house-motto" data-i18n="house.motto">Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.</p>
   </div>
   <div class="house-photos">
-    <img class="house-photo house-photo-a" src="/img/salle-en-bois-700.jpg" srcset="/img/salle-en-bois-700.jpg 700w, /img/salle-en-bois-1400.jpg 1400w" sizes="(max-width: 800px) 60vw, 28vw" width="700" height="933" loading="lazy" alt="Un coin de la salle, tout en bois, avec sa banquette">
-    <img class="house-photo house-photo-b" src="/img/marmotte-enseigne-700.jpg" srcset="/img/marmotte-enseigne-700.jpg 700w, /img/marmotte-enseigne-1400.jpg 1400w" sizes="(max-width: 800px) 50vw, 22vw" width="700" height="933" loading="lazy" alt="La marmotte du Chardon Bleu devant l'enseigne et la carte">
+    <img class="house-photo house-photo-a" src="/img/salle-en-bois-700.jpg" srcset="/img/salle-en-bois-700.jpg 700w, /img/salle-en-bois-1400.jpg 1400w" sizes="(max-width: 800px) 50vw, 26vw" width="700" height="933" loading="lazy" alt="Un coin de la salle, tout en bois, avec sa banquette">
+    <img class="house-photo house-photo-b" src="/img/marmotte-enseigne-700.jpg" srcset="/img/marmotte-enseigne-700.jpg 700w, /img/marmotte-enseigne-1400.jpg 1400w" sizes="(max-width: 800px) 45vw, 22vw" width="700" height="933" loading="lazy" alt="La marmotte du Chardon Bleu devant l'enseigne et la carte">
+    <img class="house-photo house-photo-c" src="/img/bar-700.jpg" srcset="/img/bar-700.jpg 700w, /img/bar-1400.jpg 1400w" sizes="(max-width: 800px) 45vw, 22vw" width="700" height="933" loading="lazy" alt="Le bar du Chardon Bleu">
   </div>
 </section>
 
@@ -94,10 +85,8 @@
     <h2 data-i18n="menu.title">La carte</h2>
     <p data-i18n="menu.lead">Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.</p>
   </div>
-  <div class="menu-sheet">
-    <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Rubriques de la carte"></div>
-    <div class="menu-panel" id="menu-panel" role="tabpanel" tabindex="0"></div>
-  </div>
+  <p class="menu-hint" data-i18n="menu.hint">Faites défiler les feuilles de la carte.</p>
+  <div class="menu-sheets" id="menu-sheets"></div>
   <p class="menu-foot" data-i18n="menu.foot">Carte indicative, elle peut évoluer en cours de saison. Liste des allergènes disponible sur demande.</p>
 </section>
 
@@ -109,9 +98,12 @@
 <section class="hours" id="horaires">
   <div class="hours-col">
     <h2 data-i18n="hours.title">Horaires</h2>
-    <table class="hours-table" id="hours-table"><tbody></tbody></table>
-    <p class="hours-note" id="hours-note"></p>
-    <ul class="closures" id="closures"></ul>
+    <div class="hours-board">
+      <p class="hours-headline" id="hours-headline"></p>
+      <ul class="week" id="hours-week"></ul>
+      <p class="hours-note" id="hours-note"></p>
+      <ul class="closures" id="closures"></ul>
+    </div>
     <ul class="facts" aria-label="Infos pratiques">
       <li data-i18n="facts.terrace">Terrasse de 130 places</li>
       <li data-i18n="facts.room">Salle de 45 couverts</li>
@@ -192,8 +184,8 @@
 
 <footer class="foot">
   <div class="foot-brand">
-    <span class="wordmark-name">Le Chardon Bleu</span>
-    <span class="wordmark-by">by La Marmotte Affamée</span>
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="wordmark-text"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></span>
   </div>
   <div class="foot-col" id="foot-address"></div>
   <div class="foot-col" id="foot-social"></div>

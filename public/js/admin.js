@@ -249,7 +249,7 @@
 
   // ───────── Infos
   function viewInfo() {
-    const i = state.info; i.announcement = i.announcement || {}; i.legal = i.legal || {};
+    const i = state.info; i.announcement = i.announcement || {}; i.legal = i.legal || {}; i.reviews = i.reviews || {};
     return el('div', {},
       section("Bandeau d'annonce", "Un message en haut du site : ouverture de saison, soirée spéciale, fermeture exceptionnelle…",
         check(i.announcement, 'active', 'Afficher le bandeau'), field('Message', input(i.announcement, 'fr', { placeholder: 'Ouverture de la saison le 19 décembre' })), field('Message en anglais (facultatif)', input(i.announcement, 'en'))),
@@ -258,6 +258,9 @@
         field('Adresse', input(i, 'address1')), field("Complément d'adresse", input(i, 'address2')), field('Code postal', input(i, 'postal')), field('Ville', input(i, 'city')))),
       section('Liens', 'Laissez vide pour ne pas afficher un lien.', el('div', { class: 'cols' },
         field('Facebook', input(i, 'facebook', { type: 'url' })), field('Instagram', input(i, 'instagram', { type: 'url' })), field('Tripadvisor', input(i, 'tripadvisor', { type: 'url' })), field('Google Maps', input(i, 'googleMaps', { type: 'url' })))),
+      section('Avis affichés sur le site', 'La note apparaît sous le slogan et en bas de page, avec un lien vers la fiche. Laissez la note vide pour ne rien afficher.', el('div', { class: 'cols' },
+        field('Note Google sur 5', input(i.reviews, 'googleRating', { placeholder: '4,2' })), field("Nombre d'avis Google, arrondi", input(i.reviews, 'googleCount', { placeholder: '500' }), 'Affiché sous la forme « plus de 500 avis ».'),
+        field('Note Tripadvisor sur 5', input(i.reviews, 'tripRating', { placeholder: '4,0' }), 'Affichée seulement si le lien Tripadvisor est rempli.'))),
       section('Mentions légales', 'Ces informations alimentent la page Mentions légales.', el('div', { class: 'cols' },
         field('Société', input(i.legal, 'company')), field('Forme', input(i.legal, 'form')), field('Capital social', input(i.legal, 'capital')), field('Siège social', input(i.legal, 'siege')),
         field('RCS', input(i.legal, 'rcs')), field("SIRET de l'établissement", input(i.legal, 'siret')), field('TVA intracommunautaire', input(i.legal, 'tva')),
