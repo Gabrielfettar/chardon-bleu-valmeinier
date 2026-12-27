@@ -22,7 +22,13 @@ module.exports = {
     // Avis affichés sur le site : note sur 5 et nombre d'avis arrondi (« plus de 500 avis »)
     reviews: { googleRating: '4,2', googleCount: '500', tripRating: '' },
     // La vraie carte du restaurant (PDF ou photos), envoyée depuis l'admin : { src, label }
-    menuFiles: [],
+    menuFiles: [
+      { src: '/img/carte/carte-1.jpg', label: 'La carte : planches, salades, plats chauds, burgers et viandes' },
+      { src: '/img/carte/carte-2.jpg', label: 'La carte : spécialités savoyardes, fondues et raclette' },
+      { src: '/img/carte/carte-3.jpg', label: 'La carte : pizzas' },
+      { src: '/img/carte/carte-4.jpg', label: 'La carte : menu enfant, desserts, crêpes, gaufres et glaces' },
+      { src: '/carte-chardon-bleu.pdf', label: 'Ouvrir la carte en PDF' },
+    ],
     googleMaps:
       'https://www.google.com/maps/search/?api=1&query=Le%20Chardon%20Bleu%20Valmeinier&query_place_id=ChIJlXLOcgyKiUcR8nncvWKxrYc',
     legal: {
@@ -61,116 +67,7 @@ module.exports = {
     notifyEmail: '',
   },
 
-  menu: [
-    {
-      title: 'Spécialités savoyardes',
-      titleEn: 'Savoyard specialities',
-      note: 'Servies avec salade verte',
-      noteEn: 'Served with green salad',
-      items: [
-        { name: 'Véritable tartiflette', desc: '', price: '' },
-        { name: 'Tartiflette royale', desc: '', price: '' },
-        { name: 'Croziflette au reblochon', desc: '', price: '' },
-        { name: 'Croziflette royale', desc: '', price: '' },
-        { name: 'Reblochonnade', desc: '', price: '' },
-        { name: 'Diot de Savoie', desc: '', price: '' },
-        { name: 'Boîte chaude', desc: '', price: '' },
-        { name: 'Poêlée savoyarde', desc: '', price: '' },
-      ],
-    },
-    {
-      title: 'Fondues et raclette',
-      titleEn: 'Fondue and raclette',
-      note: 'Uniquement le soir, à partir de 2 personnes, prix par personne',
-      noteEn: 'Evenings only, for 2 or more, price per person',
-      items: [
-        { name: 'Fondue savoyarde nature', desc: 'Accompagnée de salade verte', price: '' },
-        { name: 'Fondue savoyarde aux cèpes', desc: 'Accompagnée de salade verte', price: '' },
-        { name: 'Fondue savoyarde aux truffes', desc: 'Accompagnée de salade verte', price: '' },
-        { name: 'Raclette traditionnelle', desc: 'Fromage de la Ferme du Mont Thabor', price: '' },
-        { name: 'Assiette de charcuterie', desc: 'En supplément', price: '' },
-      ],
-    },
-    {
-      title: 'Pizzas',
-      titleEn: 'Pizzas',
-      note: 'Uniquement le midi',
-      noteEn: 'Lunchtime only',
-      items: [
-        { name: 'Margarita', desc: '', price: '' },
-        { name: 'Jambon fromage', desc: '', price: '' },
-        { name: 'Reine', desc: '', price: '' },
-        { name: '4 fromages', desc: '', price: '' },
-        { name: 'Savoyarde', desc: '', price: '' },
-        { name: 'Pepperoni', desc: '', price: '' },
-        { name: 'Végétarienne', desc: '', price: '' },
-        { name: 'Thon', desc: '', price: '' },
-      ],
-    },
-    {
-      title: 'Burgers et viandes',
-      titleEn: 'Burgers and meat',
-      note: 'Viandes servies avec frites et salade',
-      noteEn: 'Meat served with fries and salad',
-      items: [
-        { name: 'Burger végétarien', desc: '', price: '' },
-        { name: "P'tit burger", desc: '', price: '' },
-        { name: 'Burger savoyard maison', desc: '', price: '' },
-        { name: 'Andouillette', desc: '', price: '' },
-        { name: 'Tartare de bœuf', desc: '', price: '' },
-        { name: 'Entrecôte grillée', desc: '', price: '' },
-      ],
-    },
-    {
-      title: 'Salades et snacking',
-      titleEn: 'Salads and snacks',
-      note: 'Croque et paninis uniquement le midi',
-      noteEn: 'Croque and paninis at lunchtime only',
-      items: [
-        { name: 'Salade gourmande', desc: '', price: '' },
-        { name: 'Salade Caesar', desc: '', price: '' },
-        { name: 'Lasagnes bolognaises', desc: '', price: '' },
-        { name: 'Fish & chips', desc: '', price: '' },
-        { name: 'Croque-monsieur', desc: '', price: '' },
-        { name: 'Panini savoyard', desc: '', price: '' },
-        { name: 'Panini américain', desc: '', price: '' },
-        { name: 'Panini hot-dog savoyard', desc: '', price: '' },
-      ],
-    },
-    {
-      title: 'Menu enfant',
-      titleEn: "Children's menu",
-      note: "Jusqu'à 12 ans",
-      noteEn: 'Up to 12 years old',
-      items: [
-        {
-          name: 'Menu enfant',
-          desc: "Sirop à l'eau, puis steak haché ou nuggets avec frites, petit burger, petite croziflette, petite tartiflette ou petite lasagne, et une boule de glace ou une petite mousse au chocolat",
-          price: '14,50 €',
-        },
-      ],
-    },
-    {
-      title: 'Desserts, crêpes et gaufres',
-      titleEn: 'Desserts, crêpes and waffles',
-      note: 'Crêpes et gaufres au beurre, glaces artisanales de Savoie',
-      noteEn: 'Butter crêpes and waffles, artisan ice cream from Savoie',
-      items: [
-        { name: 'Mousse au chocolat', desc: '', price: '' },
-        { name: 'Fondant au chocolat', desc: '', price: '' },
-        { name: 'Tarte aux myrtilles', desc: '', price: '' },
-        { name: 'Tarte Tatin', desc: '', price: '' },
-        { name: 'Crêpe ou gaufre au sucre', desc: 'Avec chantilly', price: '' },
-        { name: 'Crêpe ou gaufre caramel au beurre salé', desc: 'Avec chantilly', price: '' },
-        { name: 'Crêpe ou gaufre au chocolat', desc: 'Avec chantilly', price: '' },
-        { name: 'Crêpe ou gaufre au Nutella', desc: 'Avec chantilly', price: '' },
-        { name: 'Crêpe ou gaufre à la confiture', desc: 'Avec chantilly', price: '' },
-        { name: 'Coupe de glace 2 ou 3 boules', desc: '', price: '' },
-        { name: 'Dame blanche', desc: '', price: '' },
-        { name: 'Colonel savoyard', desc: '', price: '' },
-      ],
-    },
-  ],
+  menu: require('./menu'),
 
   gallery: [
     { src: '/img/marmotte-enseigne-1400.jpg', thumb: '/img/marmotte-enseigne-700.jpg', alt: "La marmotte du Chardon Bleu devant l'enseigne et la carte" },

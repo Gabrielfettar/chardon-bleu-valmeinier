@@ -79,6 +79,14 @@ if (getSetting('content_version') < 4) {
   setSetting('gallery', getSetting('gallery').filter((g) => !stills.includes(g.src)));
   setSetting('content_version', 4);
 }
+if (getSetting('content_version') < 5) {
+  // La vraie carte du restaurant : pages et PDF, et sa version texte avec les prix
+  const info = getSetting('info');
+  if (!info.menuFiles || !info.menuFiles.length) info.menuFiles = defaults.info.menuFiles;
+  setSetting('info', info);
+  setSetting('menu', defaults.menu);
+  setSetting('content_version', 5);
+}
 
 // ───────────────────────── Mot de passe admin
 const hashPassword = (pw, salt = crypto.randomBytes(16).toString('hex')) =>
@@ -459,7 +467,7 @@ function jsonLd(site) {
   return {
     '@context': 'https://schema.org', '@type': 'Restaurant',
     name: `${info.name} ${info.byline}`, url: SITE_URL, telephone: info.phone,
-    image: `${SITE_URL}/img/marmotte-enseigne-1400.jpg`, logo: `${SITE_URL}/img/logo.png`,
+    image: `${SITE_URL}/img/marmotte-enseigne-1400.jpg`, logo: `${SITE_URL}/img/logo-couleur.png`,
     servesCuisine: ['Savoyarde', 'Française', 'Pizza', 'Crêperie'],
     acceptsReservations: 'True',
     address: { '@type': 'PostalAddress', streetAddress: info.address1, postalCode: info.postal, addressLocality: info.city, addressCountry: 'FR' },
