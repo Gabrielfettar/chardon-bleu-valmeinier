@@ -16,7 +16,7 @@ const legal = require('./src/legal');
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
-const SITE_URL = (process.env.SITE_URL || 'https://chardon-bleu-valmeinier.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://le-chardon-bleu-valmeinier.com').replace(/\/$/, '');
 const PROD = process.env.NODE_ENV === 'production' || !!process.env.RAILWAY_ENVIRONMENT;
 console.log(`[boot] Node ${process.version}, port ${PORT}, données dans ${DATA_DIR}`);
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -158,7 +158,7 @@ function availability(date, ignoreLead = false) {
 // ───────────────────────── E-mails (facultatif : Resend ou SMTP)
 async function sendMail({ to, subject, text, replyTo }) {
   if (!to) return false;
-  const from = process.env.MAIL_FROM || 'Le Chardon Bleu <reservation@chardon-bleu-valmeinier.com>';
+  const from = process.env.MAIL_FROM || 'Le Chardon Bleu <reservation@le-chardon-bleu-valmeinier.com>';
   try {
     if (process.env.RESEND_API_KEY) {
       const r = await fetch('https://api.resend.com/emails', {
@@ -219,6 +219,12 @@ function mailRestaurant(r) {
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
+// L'adresse avec www renvoie vers l'adresse principale du site
+const SITE_HOST = new URL(SITE_URL).hostname;
+app.use((req, res, next) => {
+  if (req.hostname === `www.${SITE_HOST}`) return res.redirect(301, SITE_URL + req.originalUrl);
+  next();
+});
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',

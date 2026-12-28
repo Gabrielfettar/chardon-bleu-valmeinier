@@ -21,12 +21,12 @@ Node.js 22.
 | Variable | Rôle |
 | --- | --- |
 | `ADMIN_PASSWORD` | Mot de passe admin au tout premier démarrage. Se change ensuite dans Réglages. S'il est absent, un mot de passe provisoire s'affiche dans les journaux du serveur. |
-| `SITE_URL` | Adresse publique du site, par défaut `https://chardon-bleu-valmeinier.com`. |
+| `SITE_URL` | Adresse publique du site, par défaut `https://le-chardon-bleu-valmeinier.com`. |
 | `DATA_DIR` | Dossier des données (base SQLite et photos envoyées). À placer sur un volume persistant. |
 | `PORT` | Port d'écoute, 3000 par défaut. |
 | `RESEND_API_KEY` | Facultatif. Active les e-mails (demande reçue, confirmation, refus) via Resend. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Facultatif. Autre façon d'envoyer les e-mails, par une boîte SMTP. |
-| `MAIL_FROM` | Expéditeur des e-mails, par exemple `Le Chardon Bleu <reservation@chardon-bleu-valmeinier.com>`. |
+| `MAIL_FROM` | Expéditeur des e-mails, par exemple `Le Chardon Bleu <reservation@le-chardon-bleu-valmeinier.com>`. |
 
 Sans e-mail configuré, tout fonctionne : les demandes arrivent dans l'onglet Réservations.
 
@@ -35,7 +35,7 @@ Sans e-mail configuré, tout fonctionne : les demandes arrivent dans l'onglet R�
 1. Créer un projet, y déposer ce dossier (`railway up`, ou un dépôt GitHub relié).
 2. Ajouter un **volume** monté sur `/data` : la base et les photos y sont conservées d'un déploiement à l'autre. Railway renseigne tout seul l'emplacement du volume ; sinon définir `DATA_DIR=/data`.
 3. Définir `ADMIN_PASSWORD` et `SITE_URL`.
-4. Dans Settings > Networking, ajouter le domaine `chardon-bleu-valmeinier.com` (et `www`), puis recopier chez Namecheap (Advanced DNS) les enregistrements CNAME que Railway indique.
+4. Dans Settings > Networking, ajouter le domaine `le-chardon-bleu-valmeinier.com` (et `www`), puis recopier chez Namecheap (Advanced DNS) les enregistrements CNAME que Railway indique.
 
 ## Où modifier quoi
 
