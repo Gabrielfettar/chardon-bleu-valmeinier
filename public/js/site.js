@@ -23,7 +23,7 @@
       'nav.house': 'La maison', 'nav.menu': 'La carte', 'nav.photos': 'Photos et vidéos', 'nav.hours': 'Horaires et accès', 'nav.toggle': 'Menu',
       'cta.book': 'Réserver une table', 'cta.menu': 'Voir la carte',
       'hero.title': 'Une faim de marmotte, au pied des pistes.',
-      'hero.lead': 'Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondues et raclette, pizzas le midi, crêpes et gaufres toute la journée.',
+      'hero.lead': 'Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondue et raclette, pizza le midi, crêpe et gaufre toute la journée.',
       'video.pause': 'Mettre la vidéo en pause', 'video.play': 'Lire la vidéo',
       'house.title': 'Une maison de famille, au pied des pistes.',
       'house.p1': "Guillaume et Séverine ont repris le Chardon Bleu, sur le front de neige de Valmeinier 1800, et lui ont donné un surnom : la Marmotte Affamée. C'est un restaurant familial, où toute l'équipe vous reçoit comme à la maison, dans la bonne humeur.",
