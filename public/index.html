@@ -1,191 +1,160 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Chardon Bleu, restaurant savoyard sur le front de neige de Valmeinier 1800</title>
-<meta name="description" content="Tartiflette, fondue, raclette, pizza le midi, crêpe et gaufre toute la journée. Le Chardon Bleu by La Marmotte Affamée, au pied des pistes de Valmeinier 1800. Réservation en ligne pour le soir.">
-<link rel="canonical" href="{{SITE_URL}}/">
+<title>{{t:meta.title}}</title>
+<meta name="description" content="{{t:meta.desc}}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="{{URL}}">
+<link rel="alternate" hreflang="fr" href="{{SITE_URL}}/">
+<link rel="alternate" hreflang="en" href="{{SITE_URL}}/en">
+<link rel="alternate" hreflang="x-default" href="{{SITE_URL}}/">
 <meta property="og:type" content="restaurant">
-<meta property="og:title" content="Le Chardon Bleu, restaurant savoyard à Valmeinier 1800">
-<meta property="og:description" content="Une faim de marmotte, au pied des pistes. Réservez votre table pour le soir.">
+<meta property="og:site_name" content="Le Chardon Bleu by La Marmotte Affamée">
+<meta property="og:title" content="{{t:meta.title}}">
+<meta property="og:description" content="{{t:og.desc}}">
 <meta property="og:image" content="{{SITE_URL}}/img/marmotte-enseigne-1400.jpg">
-<meta property="og:url" content="{{SITE_URL}}/">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:image:alt" content="{{t:house.alt1}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:locale" content="{{OG_LOCALE}}">
+<meta property="og:locale:alternate" content="{{OG_LOCALE_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="FR-73">
+<meta name="geo.placename" content="Valmeinier 1800">
 <meta name="theme-color" content="#402514">
 <link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preload" href="/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<!--JSONLD-->
+<!--ssr:jsonLd-->
 </head>
 <body>
-<a class="skip" href="#carte" data-i18n="skip">Aller à la carte</a>
+<a class="skip" href="#carte">{{t:skip}}</a>
 
 <div class="announce" id="announce" hidden></div>
 
 <header class="top" id="top">
-  <a class="wordmark" href="#accueil" aria-label="Le Chardon Bleu, accueil">
+  <a class="wordmark" href="#accueil" aria-label="Le Chardon Bleu">
     <span class="logo-mark" aria-hidden="true"></span>
     <span class="wordmark-text"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></span>
   </a>
-  <nav class="nav" id="nav" aria-label="Navigation principale">
-    <a href="#maison" data-i18n="nav.house">La maison</a>
-    <a href="#carte" data-i18n="nav.menu">La carte</a>
-    <a href="#photos" data-i18n="nav.photos">Photos et vidéos</a>
-    <a href="#horaires" data-i18n="nav.hours">Horaires et accès</a>
+  <nav class="nav" id="nav" aria-label="Navigation">
+    <a href="#maison">{{t:nav.house}}</a>
+    <a href="#carte">{{t:nav.menu}}</a>
+    <a href="#photos">{{t:nav.photos}}</a>
+    <a href="#horaires">{{t:nav.hours}}</a>
   </nav>
   <div class="top-actions">
-    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
-    <a class="top-tel" id="top-tel" href="tel:+33479592089">04 79 59 20 89</a>
-    <a class="btn btn-cheese btn-small" href="#reserver" data-i18n="cta.book">Réserver une table</a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span data-i18n="nav.toggle">Menu</span></button>
+    <a class="lang" href="{{OTHER_URL}}" hreflang="{{t:lang.code}}" aria-label="{{t:lang.switch}}">{{t:lang.other}}</a>
+    <a class="btn btn-cheese btn-small top-call" data-tel href="{{TEL_HREF}}">{{t:cta.call}}</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span>{{t:nav.toggle}}</span></button>
   </div>
 </header>
 
 <main>
 <section class="hero" id="accueil">
   <div class="hero-text">
-    <h1 data-i18n="hero.title">Une faim de marmotte, au pied des pistes.</h1>
-    <p class="hero-lead" data-i18n="hero.lead">Restaurant savoyard sur le front de neige de Valmeinier 1800. Tartiflette, fondue et raclette, pizza le midi, crêpe et gaufre toute la journée.</p>
+    <h1><span class="hero-kicker">{{t:hero.kicker}}</span> <span class="hero-title">{{t:hero.title}}</span></h1>
+    <p class="hero-lead">{{t:hero.lead}}</p>
     <div class="hero-cta">
-      <a class="btn btn-cheese" href="#reserver" data-i18n="cta.book">Réserver une table</a>
-      <a class="btn btn-ghost" href="#carte" data-i18n="cta.menu">Voir la carte</a>
+      <a class="btn btn-cheese" data-tel href="{{TEL_HREF}}">{{t:cta.call}}</a>
+      <a class="btn btn-ghost" href="#carte">{{t:cta.menu}}</a>
     </div>
     <div class="hero-meta">
       <p class="status" id="status" aria-live="polite"><span class="status-dot"></span><span id="status-text"></span></p>
-      <a class="reviews" id="reviews" href="#" target="_blank" rel="noopener" hidden><span class="stars" id="reviews-stars" aria-hidden="true"></span><span class="reviews-text" id="reviews-text"></span></a>
+      <a class="reviews" id="reviews" href="{{MAPS}}" target="_blank" rel="noopener"{{REVIEWS_HIDDEN}}><span class="stars" id="reviews-stars" aria-hidden="true"></span><span class="reviews-text" id="reviews-text"><!--ssr:reviews--></span></a>
     </div>
   </div>
   <div class="hero-media">
-    <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="/img/accueil-poster.jpg" aria-label="Le Chardon Bleu en vidéo : l'entrée par la terrasse, l'ouverture des parasols, puis la cuisine, la salle et le front de neige">
+    <video id="hero-video" class="hero-video" muted loop playsinline preload="none" poster="/img/accueil-poster.jpg" aria-label="{{t:video.label}}">
       <source src="/video/accueil.mp4" type="video/mp4">
     </video>
-    <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false"><span data-i18n="video.pause">Mettre la vidéo en pause</span></button>
+    <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false"><span>{{t:video.pause}}</span></button>
     <div class="hero-badge" aria-hidden="true"><span class="logo-mark"></span></div>
   </div>
 </section>
 
 <section class="house" id="maison">
   <div class="house-text">
-    <h2 data-i18n="house.title">Une maison de famille, au pied des pistes.</h2>
-    <p data-i18n="house.p1">Guillaume et Séverine ont repris le Chardon Bleu, sur le front de neige de Valmeinier 1800, et lui ont donné un surnom : la Marmotte Affamée. C'est un restaurant familial, où toute l'équipe vous reçoit comme à la maison, dans la bonne humeur.</p>
-    <p data-i18n="house.p2">Une bonne partie de la carte est faite maison, de la sauce reblochon du burger savoyard à la mousse au chocolat. On arrive skis aux pieds, on s'installe dans la salle tout en bois ou sur la grande terrasse face aux pistes, et on prend le temps.</p>
-    <p class="house-motto" data-i18n="house.motto">Ici, pas de régime, juste du fromage qui file et du bonheur qui fond.</p>
+    <h2>{{t:house.title}}</h2>
+    <p>{{t:house.p1}}</p>
+    <p>{{t:house.p2}}</p>
+    <p class="house-motto">{{t:house.motto}}</p>
   </div>
   <div class="house-photos">
-    <img class="house-photo house-photo-a" src="/img/marmotte-enseigne-700.jpg" srcset="/img/marmotte-enseigne-700.jpg 700w, /img/marmotte-enseigne-1400.jpg 1400w" sizes="(max-width: 800px) 58vw, 30vw" width="700" height="933" loading="lazy" alt="La marmotte du Chardon Bleu devant l'enseigne et la carte">
-    <img class="house-photo house-photo-b" src="/img/salle-en-bois-700.jpg" srcset="/img/salle-en-bois-700.jpg 700w, /img/salle-en-bois-1400.jpg 1400w" sizes="(max-width: 800px) 38vw, 18vw" width="700" height="933" loading="lazy" alt="Un coin de la salle, tout en bois, avec sa banquette">
-    <img class="house-photo house-photo-c" src="/img/bar-700.jpg" srcset="/img/bar-700.jpg 700w, /img/bar-1400.jpg 1400w" sizes="(max-width: 800px) 38vw, 18vw" width="700" height="933" loading="lazy" alt="Le bar du Chardon Bleu">
+    <img class="house-photo house-photo-a" src="/img/marmotte-enseigne-700.jpg" srcset="/img/marmotte-enseigne-700.jpg 700w, /img/marmotte-enseigne-1400.jpg 1400w" sizes="(max-width: 800px) 58vw, 30vw" width="700" height="933" loading="lazy" alt="{{t:house.alt1}}">
+    <img class="house-photo house-photo-b" src="/img/salle-en-bois-700.jpg" srcset="/img/salle-en-bois-700.jpg 700w, /img/salle-en-bois-1400.jpg 1400w" sizes="(max-width: 800px) 38vw, 18vw" width="700" height="933" loading="lazy" alt="{{t:house.alt2}}">
+    <img class="house-photo house-photo-c" src="/img/bar-700.jpg" srcset="/img/bar-700.jpg 700w, /img/bar-1400.jpg 1400w" sizes="(max-width: 800px) 38vw, 18vw" width="700" height="933" loading="lazy" alt="{{t:house.alt3}}">
   </div>
 </section>
 
 <section class="menu" id="carte">
   <div class="menu-head">
-    <h2 data-i18n="menu.title">La carte</h2>
-    <p data-i18n="menu.lead">Les recettes de Savoie d'abord, et de quoi contenter toute la tablée.</p>
+    <h2>{{t:menu.title}}</h2>
+    <p>{{t:menu.lead}}</p>
   </div>
-  <div class="menu-pages" id="menu-pages"></div>
+  <div class="menu-pages" id="menu-pages"><!--ssr:menuPages--></div>
   <div class="menu-under">
-    <p class="menu-real-text" id="menu-real" data-i18n="menu.real">Touchez une page pour la lire en grand.</p>
-    <div class="menu-files" id="menu-files"></div>
+    <p class="menu-real-text" id="menu-real">{{t:menu.real}}</p>
+    <div class="menu-files" id="menu-files"><!--ssr:menuFiles--></div>
   </div>
   <details class="menu-text">
-    <summary data-i18n="menu.text">Lire la carte en texte</summary>
-    <div class="menu-list" id="menu-sheets"></div>
-    <p class="menu-foot" data-i18n="menu.foot">La carte peut évoluer en cours de saison. Liste des allergènes consultable sur demande au bar.</p>
+    <summary>{{t:menu.text}}</summary>
+    <div class="menu-list" id="menu-sheets"><!--ssr:menuText--></div>
+    <p class="menu-foot">{{t:menu.foot}}</p>
   </details>
 </section>
 
 <section class="photos" id="photos">
-  <h2 data-i18n="photos.title">En photos et en vidéos</h2>
-  <div class="grid" id="gallery"></div>
+  <h2>{{t:photos.title}}</h2>
+  <div class="grid" id="gallery"><!--ssr:gallery--></div>
 </section>
 
 <section class="hours" id="horaires">
   <div class="hours-col">
-    <h2 data-i18n="hours.title">Horaires</h2>
+    <h2>{{t:hours.title}}</h2>
     <div class="hours-board">
-      <p class="hours-headline" id="hours-headline"></p>
-      <ul class="week" id="hours-week"></ul>
-      <p class="hours-note" id="hours-note"></p>
+      <p class="hours-headline" id="hours-headline"><!--ssr:hoursHeadline--></p>
+      <ul class="week" id="hours-week"><!--ssr:hoursWeek--></ul>
+      <p class="hours-note" id="hours-note"><!--ssr:hoursNote--></p>
       <ul class="closures" id="closures"></ul>
     </div>
-    <ul class="facts" aria-label="Infos pratiques">
-      <li data-i18n="facts.terrace">Terrasse de 130 places</li>
-      <li data-i18n="facts.room">Salle de 45 couverts</li>
-      <li data-i18n="facts.dogs">Chiens bienvenus</li>
-      <li data-i18n="facts.takeaway">Plats à emporter</li>
-      <li data-i18n="facts.sport">Matchs retransmis</li>
-      <li data-i18n="facts.pay">Carte bancaire, espèces, Chèques-Vacances, titres-restaurant</li>
+    <ul class="facts" aria-label="{{t:facts.label}}">
+      <li>{{t:facts.terrace}}</li>
+      <li>{{t:facts.room}}</li>
+      <li>{{t:facts.dogs}}</li>
+      <li>{{t:facts.takeaway}}</li>
+      <li>{{t:facts.sport}}</li>
+      <li>{{t:facts.pay}}</li>
     </ul>
   </div>
   <div class="hours-col">
-    <h2 data-i18n="access.title">Nous trouver</h2>
-    <address id="address"></address>
-    <p data-i18n="access.p">Au cœur de Valmeinier 1800, sur le front de neige : depuis les pistes, on arrive directement sur la terrasse. Parking à proximité.</p>
-    <p class="access-links"><a id="maps-link" href="#" target="_blank" rel="noopener" data-i18n="access.route">Ouvrir l'itinéraire</a></p>
-    <div class="map" id="map"><button class="btn btn-line" id="map-load" type="button" data-i18n="access.map">Afficher la carte</button></div>
+    <h2>{{t:access.title}}</h2>
+    <address id="address"><!--ssr:address--></address>
+    <p>{{t:access.p}}</p>
+    <p class="access-links"><a id="maps-link" href="{{MAPS}}" target="_blank" rel="noopener">{{t:access.route}}</a></p>
+    <div class="map" id="map"><button class="btn btn-line" id="map-load" type="button">{{t:access.map}}</button></div>
   </div>
 </section>
 
 <section class="book" id="reserver">
   <div class="book-intro">
-    <h2 data-i18n="book.title">Réserver pour le soir</h2>
-    <p data-i18n="book.p1">Le midi, pas besoin de réserver : venez comme vous êtes, la terrasse vous attend. Le soir, les tables partent vite, surtout pour la fondue et la raclette.</p>
-    <p data-i18n="book.p2">Vous êtes nombreux, ou vous préférez nous parler ?</p>
-    <a class="book-tel" id="book-tel" href="tel:+33479592089">04 79 59 20 89</a>
+    <h2>{{t:book.title}}</h2>
+    <p>{{t:book.p1}}</p>
+    <p>{{t:book.p2}}</p>
   </div>
-  <form class="book-form" id="book-form" novalidate>
-    <div class="field-row">
-      <div class="field">
-        <label for="f-date" data-i18n="form.date">Date</label>
-        <input id="f-date" name="date" type="date" required>
-        <p class="err" data-err="date"></p>
-      </div>
-      <div class="field">
-        <label for="f-guests" data-i18n="form.guests">Nombre de personnes</label>
-        <select id="f-guests" name="guests" required></select>
-        <p class="err" data-err="guests"></p>
-      </div>
-    </div>
-    <fieldset class="field slots">
-      <legend data-i18n="form.time">Heure d'arrivée</legend>
-      <div class="slot-list" id="slots"></div>
-      <p class="slots-msg" id="slots-msg"></p>
-      <p class="err" data-err="time"></p>
-    </fieldset>
-    <div class="field-row">
-      <div class="field">
-        <label for="f-name" data-i18n="form.name">Nom</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-        <p class="err" data-err="name"></p>
-      </div>
-      <div class="field">
-        <label for="f-phone" data-i18n="form.phone">Téléphone</label>
-        <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
-        <p class="err" data-err="phone"></p>
-      </div>
-    </div>
-    <div class="field">
-      <label for="f-email"><span data-i18n="form.email">E-mail</span> <span class="opt" data-i18n="form.optional">(facultatif, pour recevoir la confirmation)</span></label>
-      <input id="f-email" name="email" type="email" autocomplete="email">
-      <p class="err" data-err="email"></p>
-    </div>
-    <div class="field">
-      <label for="f-message"><span data-i18n="form.message">Un mot pour nous</span> <span class="opt" data-i18n="form.messageHint">(chaise bébé, allergie, anniversaire…)</span></label>
-      <textarea id="f-message" name="message" rows="3"></textarea>
-    </div>
-    <div class="hp" aria-hidden="true"><label>Site web <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn btn-cheese btn-wide" type="submit" id="book-submit" data-i18n="form.submit">Demander cette table</button>
-    <p class="form-msg" id="form-msg" role="status"></p>
-    <p class="form-legal"><span data-i18n="form.legal">Vos coordonnées servent uniquement à gérer votre réservation.</span> <a href="/confidentialite" data-i18n="form.legalLink">Confidentialité</a></p>
-  </form>
-  <div class="book-done" id="book-done" hidden tabindex="-1">
-    <h3 id="done-title"></h3>
-    <p id="done-text"></p>
-    <button class="btn btn-line" type="button" id="book-again" data-i18n="form.again">Faire une autre demande</button>
+  <div class="book-call">
+    <a class="book-tel" data-tel href="{{TEL_HREF}}">{{TEL}}</a>
+    <p class="book-open">{{t:book.open}}</p>
+    <a class="btn btn-cheese" data-tel href="{{TEL_HREF}}">{{t:book.call}}</a>
   </div>
+</section>
+
+<section class="faq" id="questions">
+  <h2>{{t:faq.title}}</h2>
+  <div class="faq-list"><!--ssr:faq--></div>
 </section>
 </main>
 
@@ -194,28 +163,29 @@
     <span class="logo-mark" aria-hidden="true"></span>
     <span class="wordmark-text"><span class="wordmark-name">Le Chardon Bleu</span><span class="wordmark-by">by La Marmotte Affamée</span></span>
   </div>
-  <div class="foot-col" id="foot-address"></div>
+  <div class="foot-col" id="foot-address"><!--ssr:footAddress--></div>
   <div class="foot-col" id="foot-social"></div>
   <div class="foot-legal">
-    <a href="/mentions-legales" data-i18n="foot.legal">Mentions légales</a>
-    <a href="/confidentialite" data-i18n="foot.privacy">Confidentialité</a>
-    <a href="/admin" rel="nofollow" data-i18n="foot.admin">Espace restaurateur</a>
+    <a href="/mentions-legales">{{t:foot.legal}}</a>
+    <a href="/confidentialite">{{t:foot.privacy}}</a>
+    <a href="/admin" rel="nofollow">{{t:foot.admin}}</a>
   </div>
 </footer>
 
 <div class="dock" id="dock">
-  <a class="dock-call" id="dock-tel" href="tel:+33479592089" data-i18n="dock.call">Appeler</a>
-  <a class="dock-book" href="#reserver" data-i18n="cta.book">Réserver une table</a>
+  <a class="dock-menu" href="#carte">{{t:cta.menu}}</a>
+  <a class="dock-book" data-tel href="{{TEL_HREF}}">{{t:dock.call}}</a>
 </div>
 
-<dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
-  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Fermer">×</button>
-  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Photo précédente">‹</button>
+<dialog class="lightbox" id="lightbox" aria-label="{{t:lb.label}}">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="{{t:lb.close}}">×</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="{{t:lb.prev}}">‹</button>
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Photo suivante">›</button>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="{{t:lb.next}}">›</button>
 </dialog>
 
-<!--SITE_DATA-->
+<!--ssr:siteData-->
+<script src="/js/i18n.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>

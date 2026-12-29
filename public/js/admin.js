@@ -33,22 +33,12 @@
   const guard = (fn) => async (...args) => { try { await fn(...args); } catch (e) { toast(e.message, true); } };
 
   const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-  const addDays = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-  const frDate = (date, opts = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('fr-FR', { ...opts, timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-  const hm = (t) => t.replace(':', 'h');
-  const STATUS = { pending: 'En attente', confirmed: 'Confirmée', declined: 'Refusée', cancelled: 'Annulée' };
 
   let state = null; // contenu du site
-  let tab = 'reservations';
-  let resv = { rows: [], pending: 0 };
-  let range = 'week';
-  let onlyPending = false;
-  let adding = false;
-  let poll = null;
+  let tab = 'hours';
 
   // ───────── Connexion
   function renderLogin(msg = '') {
-    clearInterval(poll);
     document.title = 'Espace restaurateur | Le Chardon Bleu';
     const pw = el('input', { type: 'password', id: 'pw', autocomplete: 'current-password', required: true });
     app.replaceChildren(el('main', { class: 'login' },
@@ -63,10 +53,9 @@
   }
 
   // ───────── Ossature
-  const TABS = [['reservations', 'Réservations'], ['hours', 'Horaires'], ['menu', 'Carte'], ['photos', 'Photos'], ['info', 'Infos'], ['settings', 'Réglages']];
+  const TABS = [['hours', 'Horaires'], ['menu', 'Carte'], ['photos', 'Photos'], ['info', 'Infos'], ['settings', 'Réglages']];
   function render() {
-    document.title = `${resv.pending ? `(${resv.pending}) ` : ''}Espace restaurateur | Le Chardon Bleu`;
-    const view = { reservations: viewReservations, hours: viewHours, menu: viewMenu, photos: viewPhotos, info: viewInfo, settings: viewSettings }[tab]();
+    const view = { hours: viewHours, menu: viewMenu, photos: viewPhotos, info: viewInfo, settings: viewSettings }[tab]();
     app.replaceChildren(
       el('header', { class: 'bar' },
         el('div', { class: 'bar-top' },
@@ -76,8 +65,8 @@
             el('button', { class: 'link', type: 'button', text: 'Se déconnecter', onclick: guard(async () => { await api('/logout', { method: 'POST' }); renderLogin(); }) }))),
         el('nav', { class: 'tabs', 'aria-label': 'Rubriques' }, TABS.map(([id, label]) => el('button', {
           class: 'tab', type: 'button', 'aria-current': id === tab ? 'page' : null,
-          onclick: () => { tab = id; adding = false; render(); if (id === 'reservations') loadReservations(); },
-        }, label, id === 'reservations' && resv.pending ? el('span', { class: 'count', text: String(resv.pending) }) : null)))),
+          onclick: () => { tab = id; render(); },
+        }, label)))),
       el('main', { class: 'wrap' }, view));
   }
   const section = (title, help, ...kids) => el('section', { class: 'card' }, el('h2', { text: title }), help ? el('p', { class: 'muted', text: help }) : null, ...kids);
@@ -87,69 +76,6 @@
   const check = (obj, key, label, onchange) => el('label', { class: 'check' }, (() => { const c = el('input', { type: 'checkbox', onchange: (e) => { obj[key] = e.target.checked; if (onchange) onchange(); } }); c.checked = !!obj[key]; return c; })(), el('span', { text: label }));
   const saveBtn = (label, key, done) => el('button', { class: 'btn btn-main', type: 'button', text: label, onclick: guard(async () => { const out = await api(`/settings/${key}`, { method: 'PUT', body: state[key] }); state[key] = out.value; toast(done); render(); }) });
   const move = (list, i, d) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; render(); };
-
-  // ───────── Réservations
-  async function loadReservations() {
-    const today = state.today.date;
-    const [from, to] = { today: [today, today], week: [today, addDays(today, 7)], all: [today, addDays(today, 400)], past: [addDays(today, -60), addDays(today, -1)] }[range];
-    try { resv = await api(`/reservations?from=${from}&to=${to}`); } catch (e) { toast(e.message, true); return; }
-    if (tab === 'reservations' && !document.querySelector('.card-edit input:focus, .card-edit textarea:focus, .res-note:focus')) render();
-  }
-  const patch = (id, body, done) => guard(async () => { await api(`/reservations/${id}`, { method: 'PATCH', body }); toast(done); await loadReservations(); });
-  function reservationCard(r) {
-    const note = el('input', { class: 'res-note', type: 'text', value: r.admin_note || '', placeholder: 'Note interne (table, allergie…)', 'aria-label': 'Note interne', onchange: (e) => patch(r.id, { admin_note: e.target.value }, 'Note enregistrée')() });
-    const actions = [];
-    if (r.status === 'pending') actions.push(el('button', { class: 'btn btn-ok', type: 'button', text: 'Confirmer', onclick: patch(r.id, { status: 'confirmed' }, r.email && state.mail ? 'Réservation confirmée, le client est prévenu par e-mail' : 'Réservation confirmée') }),
-      el('button', { class: 'btn btn-quiet', type: 'button', text: 'Refuser', onclick: patch(r.id, { status: 'declined' }, 'Réservation refusée') }));
-    if (r.status === 'confirmed') actions.push(el('button', { class: 'btn btn-quiet', type: 'button', text: 'Annuler', onclick: patch(r.id, { status: 'cancelled' }, 'Réservation annulée') }));
-    if (r.status === 'declined' || r.status === 'cancelled') actions.push(el('button', { class: 'btn btn-quiet', type: 'button', text: 'Rétablir', onclick: patch(r.id, { status: 'confirmed', notify: false }, 'Réservation rétablie') }),
-      el('button', { class: 'btn btn-danger', type: 'button', text: 'Supprimer', onclick: guard(async () => { if (!confirm(`Supprimer définitivement la réservation de ${r.name} ?`)) return; await api(`/reservations/${r.id}`, { method: 'DELETE' }); toast('Réservation supprimée'); await loadReservations(); }) }));
-    return el('article', { class: `res is-${r.status}` },
-      el('div', { class: 'res-time', text: hm(r.time) }),
-      el('div', { class: 'res-main' },
-        el('p', { class: 'res-name' }, el('strong', { text: `${r.name}, ${r.guests} pers.` }), el('span', { class: `badge is-${r.status}`, text: STATUS[r.status] }), r.source === 'admin' ? el('span', { class: 'badge', text: 'Saisie par vous' }) : null),
-        el('p', { class: 'res-contact' }, r.phone ? el('a', { href: `tel:${r.phone.replace(/[^\d+]/g, '')}`, text: r.phone }) : null, r.email ? el('a', { href: `mailto:${r.email}`, text: r.email }) : null),
-        r.message ? el('p', { class: 'res-msg', text: `« ${r.message} »` }) : null,
-        note),
-      el('div', { class: 'res-actions' }, actions));
-  }
-  function addForm() {
-    const d = { date: state.today.date, time: state.booking.slots[0] || '19:30', guests: 2, name: '', phone: '', admin_note: '' };
-    return el('form', { class: 'card card-edit', onsubmit: guard(async (e) => { e.preventDefault(); await api('/reservations', { method: 'POST', body: d }); adding = false; toast('Réservation ajoutée'); await loadReservations(); }) },
-      el('h2', { text: 'Ajouter une réservation' }),
-      el('p', { class: 'muted', text: 'Pour une réservation prise au téléphone ou au comptoir. Elle est confirmée directement.' }),
-      el('div', { class: 'cols' },
-        field('Date', input(d, 'date', { type: 'date', required: true })),
-        field('Heure', input(d, 'time', { type: 'time', required: true })),
-        field('Personnes', input(d, 'guests', { type: 'number', min: 1, max: 200, required: true })),
-        field('Nom', input(d, 'name', { required: true })),
-        field('Téléphone', input(d, 'phone', { type: 'tel' })),
-        field('Note', input(d, 'admin_note'))),
-      el('div', { class: 'row' }, el('button', { class: 'btn btn-main', type: 'submit', text: 'Ajouter la réservation' }), el('button', { class: 'btn btn-quiet', type: 'button', text: 'Fermer', onclick: () => { adding = false; render(); } })));
-  }
-  function viewReservations() {
-    const rows = resv.rows.filter((r) => !onlyPending || r.status === 'pending');
-    const byDate = new Map();
-    for (const r of rows) { if (!byDate.has(r.date)) byDate.set(r.date, []); byDate.get(r.date).push(r); }
-    const dates = [...byDate.keys()]; if (range === 'past') dates.reverse();
-    const chip = (id, label) => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(range === id), text: label, onclick: () => { range = id; loadReservations(); } });
-    const empty = { today: "Aucune réservation pour aujourd'hui.", week: 'Aucune réservation sur les 7 prochains jours.', all: 'Aucune réservation à venir.', past: 'Aucune réservation sur les 60 derniers jours.' }[range];
-    return el('div', {},
-      resv.pending ? el('p', { class: 'notice' }, el('strong', { text: resv.pending > 1 ? `${resv.pending} demandes attendent votre réponse.` : 'Une demande attend votre réponse.' }), state.mail ? ' Le client qui a laissé son e-mail est prévenu dès que vous confirmez.' : ' Pensez à prévenir le client par téléphone une fois la table confirmée.') : null,
-      el('div', { class: 'toolbar' },
-        el('div', { class: 'chips' }, chip('today', "Aujourd'hui"), chip('week', '7 jours'), chip('all', 'Tout à venir'), chip('past', 'Passées'),
-          el('button', { class: 'chip', type: 'button', 'aria-pressed': String(onlyPending), text: 'En attente seulement', onclick: () => { onlyPending = !onlyPending; render(); } })),
-        el('div', { class: 'row' },
-          el('button', { class: 'btn btn-main', type: 'button', text: 'Ajouter une réservation', onclick: () => { adding = true; render(); } }),
-          el('a', { class: 'btn btn-quiet', href: '/api/admin/reservations.csv', text: 'Exporter (CSV)' }))),
-      adding ? addForm() : null,
-      dates.length ? dates.map((date) => {
-        const list = byDate.get(date);
-        const covers = (s) => list.filter((r) => r.status === s).reduce((n, r) => n + r.guests, 0);
-        const parts = [`${covers('confirmed')} couverts confirmés`]; if (covers('pending')) parts.push(`${covers('pending')} en attente`);
-        return el('section', { class: 'day' }, el('h2', {}, frDate(date).replace(/^./, (c) => c.toUpperCase()), date === state.today.date ? el('span', { class: 'badge is-today', text: "aujourd'hui" }) : null, el('span', { class: 'day-sum', text: parts.join(', ') })), list.map(reservationCard));
-      }) : el('p', { class: 'empty', text: onlyPending ? 'Aucune demande en attente sur cette période.' : empty }));
-  }
 
   // ───────── Horaires
   function viewHours() {
@@ -290,22 +216,10 @@
 
   // ───────── Réglages
   function viewSettings() {
-    const b = state.booking;
-    const slots = el('input', { type: 'text', value: b.slots.join(', '), oninput: (e) => { b.slots = e.target.value.split(/[\s,;]+/).map((s) => s.trim().replace('h', ':')).filter(Boolean).map((s) => (/^\d:/.test(s) ? `0${s}` : s)); } });
     const pw = { current: '', next: '' };
     return el('div', {},
-      section('Réservation en ligne', null,
-        check(b, 'enabled', 'Accepter les réservations depuis le site'),
-        check(b, 'autoConfirm', 'Confirmer automatiquement (sans validation de votre part)'),
-        el('div', { class: 'cols' },
-          field('Heures proposées', slots, 'Séparées par des virgules, par exemple 18:30, 19:00, 19:30'),
-          field('Couverts maximum par heure', input(b, 'maxCoversPerSlot', { type: 'number', min: 1 })),
-          field('Couverts maximum par soir', input(b, 'maxCoversPerService', { type: 'number', min: 1 })),
-          field('Taille maximum d’un groupe en ligne', input(b, 'maxParty', { type: 'number', min: 1 }), 'Au-delà, le site invite à téléphoner.'),
-          field('Délai minimum avant l’arrivée (minutes)', input(b, 'minLeadMinutes', { type: 'number', min: 0 })),
-          field('Ouverture des réservations (jours à l’avance)', input(b, 'maxDaysAhead', { type: 'number', min: 1 })),
-          field('E-mail qui reçoit les demandes', input(b, 'notifyEmail', { type: 'email', placeholder: 'vous@exemple.fr' }), state.mail ? "Un e-mail part à chaque nouvelle demande." : "L'envoi d'e-mails n'est pas encore branché sur ce site : les demandes arrivent ici, dans l'onglet Réservations.")),
-        el('div', { class: 'row' }, saveBtn('Enregistrer les réglages', 'booking', 'Réglages enregistrés'))),
+      section('Réservations', 'Les réservations se prennent par téléphone : le site affiche votre numéro partout et les boutons « Réserver » lancent l’appel.',
+        state.oldReservations ? el('p', {}, `Il reste ${state.oldReservations} ancienne(s) demande(s) reçue(s) quand la réservation en ligne existait. `, el('a', { href: '/api/admin/reservations.csv', text: 'Les exporter (CSV)' })) : null),
       section('Mot de passe', '10 caractères au moins.',
         el('form', { class: 'cols', onsubmit: guard(async (e) => { e.preventDefault(); await api('/password', { method: 'POST', body: pw }); e.target.reset(); pw.current = ''; pw.next = ''; toast('Mot de passe changé'); }) },
           field('Mot de passe actuel', input(pw, 'current', { type: 'password', autocomplete: 'current-password', required: true })),
@@ -319,9 +233,6 @@
     if (!me.logged) return renderLogin();
     state = await api('/state');
     render();
-    await loadReservations();
-    clearInterval(poll);
-    poll = setInterval(() => { if (tab === 'reservations' && !adding && !document.hidden) loadReservations(); }, 60e3);
   }
   boot().catch((e) => renderLogin(e.message));
 })();

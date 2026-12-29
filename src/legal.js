@@ -55,17 +55,17 @@ exports.privacy = (info, esc) => {
   return page('Confidentialité', `
 <h1>Politique de confidentialité</h1>
 <h2>Ce que nous collectons</h2>
-<p>Quand vous demandez une table, nous enregistrons votre nom, votre téléphone, votre e-mail si vous le donnez, la date, l'heure, le nombre de personnes et votre message. Rien d'autre.</p>
-<h2>Pourquoi</h2>
-<p>Uniquement pour gérer votre réservation : vous confirmer la table, vous prévenir en cas d'imprévu. Nous n'envoyons pas de publicité et nous ne transmettons ces informations à personne.</p>
-<h2>Combien de temps</h2>
-<p>Les réservations sont effacées automatiquement au plus tard 13 mois après la date du repas.</p>
+<p>Ce site ne comporte aucun formulaire : les réservations se prennent par téléphone. En le consultant, vous ne nous transmettez ni votre nom, ni votre e-mail, ni votre numéro.</p>
+<h2>Réservations par téléphone</h2>
+<p>Quand vous réservez par téléphone, le restaurant note votre nom, votre numéro, la date, l'heure et le nombre de personnes, uniquement pour vous garder la table et vous prévenir en cas d'imprévu. Nous n'envoyons pas de publicité et nous ne transmettons ces informations à personne.</p>
+<h2>Anciennes demandes en ligne</h2>
+<p>Le site a proposé un temps la réservation en ligne. Les demandes reçues à cette époque sont effacées automatiquement au plus tard 13 mois après la date du repas.</p>
 <h2>Cookies</h2>
-<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Le choix de la langue est mémorisé dans votre navigateur. La carte d'accès est fournie par OpenStreetMap et ne se charge que si vous la demandez.</p>
+<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. La carte d'accès est fournie par OpenStreetMap et ne se charge que si vous la demandez.</p>
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à consulter, corriger ou effacer vos informations ${contact}par téléphone au ${esc(info.phone)}. Responsable du traitement : ${esc(l.company || info.name)}${l.siege ? `, ${esc(l.siege)}` : ''}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>`);
 };
 
 exports.notFound = () => page('Page introuvable', `
 <h1>Cette page n'existe pas</h1>
-<p>Le lien est peut-être ancien. La carte, les horaires et la réservation sont sur la page d'accueil.</p>`);
+<p>Le lien est peut-être ancien. La carte, les horaires et le numéro pour réserver sont sur la page d'accueil.</p>`);

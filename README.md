@@ -2,8 +2,9 @@
 
 Site du restaurant Le Chardon Bleu by La Marmotte Affamée (Valmeinier 1800).
 
-- Site public (français / anglais) : accueil, carte, photos, horaires et accès, réservation du soir.
-- Espace restaurateur sur `/admin` : réservations, horaires et fermetures, carte, photos, infos, réglages.
+- Site public, en français sur `/` et en anglais sur `/en` : accueil, carte, photos, horaires et accès, questions fréquentes. Les réservations se prennent par téléphone.
+- Référencement : pages rendues côté serveur (`src/render.js`), données structurées schema.org, `sitemap.xml`, `robots.txt`, `llms.txt`, signalement IndexNow à chaque mise en ligne. Les textes sont dans `public/js/i18n.js`.
+- Espace restaurateur sur `/admin` : horaires et fermetures, carte, photos, infos, réglages.
 - Un seul serveur Node.js, données dans un fichier SQLite. Aucun service tiers obligatoire.
 
 ## Lancer sur son ordinateur
@@ -24,11 +25,7 @@ Node.js 22.
 | `SITE_URL` | Adresse publique du site, par défaut `https://le-chardon-bleu-valmeinier.com`. |
 | `DATA_DIR` | Dossier des données (base SQLite et photos envoyées). À placer sur un volume persistant. |
 | `PORT` | Port d'écoute, 3000 par défaut. |
-| `RESEND_API_KEY` | Facultatif. Active les e-mails (demande reçue, confirmation, refus) via Resend. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Facultatif. Autre façon d'envoyer les e-mails, par une boîte SMTP. |
-| `MAIL_FROM` | Expéditeur des e-mails, par exemple `Le Chardon Bleu <reservation@le-chardon-bleu-valmeinier.com>`. |
 
-Sans e-mail configuré, tout fonctionne : les demandes arrivent dans l'onglet Réservations.
 
 ## Mise en ligne sur Railway
 

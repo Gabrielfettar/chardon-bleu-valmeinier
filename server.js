@@ -1,8 +1,8 @@
 'use strict';
 /*
  * Le Chardon Bleu — site + espace admin.
- * Un seul processus Node : pages publiques, API de réservation, API admin.
- * Données : SQLite dans DATA_DIR (réservations, horaires, carte, galerie, infos).
+ * Un seul processus Node : pages publiques (rendues côté serveur, en français et en anglais) et API admin.
+ * Données : SQLite dans DATA_DIR (horaires, carte, galerie, infos). Les réservations se prennent par téléphone.
  */
 const path = require('path');
 const fs = require('fs');
@@ -12,6 +12,7 @@ const Database = require('better-sqlite3');
 const multer = require('multer');
 const defaults = require('./src/defaults');
 const legal = require('./src/legal');
+const render = require('./src/render');
 
 const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(__dirname, 'data');
@@ -49,7 +50,7 @@ const setSetting = (key, value) =>
   db.prepare('INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
     .run(key, JSON.stringify(value));
 
-const CONTENT_KEYS = ['info', 'hours', 'booking', 'menu', 'gallery'];
+const CONTENT_KEYS = ['info', 'hours', 'menu', 'gallery'];
 for (const key of CONTENT_KEYS) if (getSetting(key) === undefined) setSetting(key, defaults[key]);
 
 // Mises à jour du contenu déjà enregistré (ne touche que ce qui n'a pas été modifié dans l'admin)
@@ -117,103 +118,7 @@ const parisNow = () => {
 };
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T12:00:00Z`));
 const isTime = (s) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
-const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 const addDays = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const weekdayIndex = (date) => (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7; // 0 = lundi
-const closureFor = (hours, date) => (hours.closures || []).find((c) => c.from <= date && date <= (c.to || c.from));
-const dayInfo = (hours, date) => {
-  const closure = closureFor(hours, date);
-  if (closure) return { closed: true, label: closure.label || '' };
-  const d = hours.week[weekdayIndex(date)] || { closed: true };
-  return { closed: !!d.closed || !(d.ranges || []).length, ranges: d.ranges || [] };
-};
-
-// ───────────────────────── Disponibilités
-const ACTIVE = "('pending','confirmed')";
-function availability(date, ignoreLead = false) {
-  const booking = getSetting('booking');
-  const hours = getSetting('hours');
-  const now = parisNow();
-  const out = { date, open: true, reason: '', slots: [] };
-  if (!booking.enabled) return { ...out, open: false, reason: 'disabled' };
-  if (date < now.date) return { ...out, open: false, reason: 'past' };
-  if (date > addDays(now.date, booking.maxDaysAhead)) return { ...out, open: false, reason: 'too_far' };
-  const day = dayInfo(hours, date);
-  if (day.closed) return { ...out, open: false, reason: 'closed', label: day.label || '' };
-  const rows = db.prepare(`SELECT time, SUM(guests) AS covers FROM reservations WHERE date = ? AND status IN ${ACTIVE} GROUP BY time`).all(date);
-  const bySlot = Object.fromEntries(rows.map((r) => [r.time, r.covers]));
-  const total = rows.reduce((s, r) => s + r.covers, 0);
-  let late = 0;
-  out.slots = booking.slots.map((time) => {
-    const tooSoon = !ignoreLead && date === now.date && toMin(time) - now.minutes < booking.minLeadMinutes;
-    const left = Math.max(0, Math.min(booking.maxCoversPerSlot - (bySlot[time] || 0), booking.maxCoversPerService - total));
-    if (tooSoon) late += 1;
-    return { time, left: tooSoon ? 0 : left };
-  });
-  if (out.slots.length && late === out.slots.length) out.reason = 'late';
-  else if (out.slots.every((s) => s.left === 0)) out.reason = 'full';
-  return out;
-}
-
-// ───────────────────────── E-mails (facultatif : Resend ou SMTP)
-async function sendMail({ to, subject, text, replyTo }) {
-  if (!to) return false;
-  const from = process.env.MAIL_FROM || 'Le Chardon Bleu <reservation@le-chardon-bleu-valmeinier.com>';
-  try {
-    if (process.env.RESEND_API_KEY) {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to: [to], subject, text, reply_to: replyTo || undefined }),
-      });
-      if (!r.ok) throw new Error(`Resend ${r.status} ${await r.text()}`);
-      return true;
-    }
-    if (process.env.SMTP_HOST) {
-      const nodemailer = require('nodemailer');
-      const port = Number(process.env.SMTP_PORT || 465);
-      const transport = nodemailer.createTransport({
-        host: process.env.SMTP_HOST, port, secure: port === 465,
-        auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
-      });
-      await transport.sendMail({ from, to, subject, text, replyTo });
-      return true;
-    }
-  } catch (err) {
-    console.error('[mail]', err.message);
-  }
-  return false;
-}
-const frDate = (date) => new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-const enDate = (date) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-
-function mailCustomer(r, kind) {
-  if (!r.email) return;
-  const info = getSetting('info');
-  const en = r.lang === 'en';
-  const when = en ? `${enDate(r.date)} at ${r.time}` : `${frDate(r.date)} à ${r.time.replace(':', 'h')}`;
-  const sign = `\n\nLe Chardon Bleu ${info.byline}\n${info.address1}, ${info.postal} ${info.city}\n${info.phone}`;
-  const T = {
-    received: en
-      ? ['We have received your booking request', `Hello ${r.name},\n\nWe have received your request for ${r.guests} on ${when}. It is not confirmed yet: we will get back to you shortly.`]
-      : ['Nous avons bien reçu votre demande', `Bonjour ${r.name},\n\nNous avons bien reçu votre demande pour ${r.guests} personne(s), ${when}. Elle n'est pas encore confirmée : nous revenons vers vous très vite.`],
-    confirmed: en
-      ? ['Your table is booked', `Hello ${r.name},\n\nYour table for ${r.guests} on ${when} is confirmed. See you on the snow front!\n\nIf your plans change, please call us on ${info.phone}.`]
-      : ['Votre table est réservée', `Bonjour ${r.name},\n\nVotre table pour ${r.guests} personne(s), ${when}, est confirmée. À très vite sur le front de neige !\n\nUn empêchement ? Prévenez-nous au ${info.phone}.`],
-    declined: en
-      ? ['We cannot take your booking', `Hello ${r.name},\n\nUnfortunately we cannot seat ${r.guests} on ${when}. Call us on ${info.phone} and we will find another time together.`]
-      : ['Nous ne pouvons pas prendre votre réservation', `Bonjour ${r.name},\n\nNous ne pouvons malheureusement pas vous accueillir ${when} pour ${r.guests} personne(s). Appelez-nous au ${info.phone}, nous trouverons un autre créneau ensemble.`],
-  }[kind];
-  if (T) sendMail({ to: r.email, subject: `${T[0]} — Le Chardon Bleu`, text: T[1] + sign, replyTo: info.email || undefined });
-}
-function mailRestaurant(r) {
-  const to = getSetting('booking').notifyEmail || getSetting('info').email;
-  sendMail({
-    to, replyTo: r.email || undefined,
-    subject: `Nouvelle réservation : ${r.guests} pers. ${frDate(r.date)} ${r.time}`,
-    text: `${r.name} — ${r.guests} personne(s)\n${frDate(r.date)} à ${r.time}\nTél. ${r.phone}${r.email ? `\nE-mail ${r.email}` : ''}${r.message ? `\n\nMessage : ${r.message}` : ''}\n\nStatut : ${r.status === 'confirmed' ? 'confirmée automatiquement' : 'en attente de votre confirmation'}\n${SITE_URL}/admin`,
-  });
-}
 
 // ───────────────────────── Application
 const app = express();
@@ -251,65 +156,14 @@ const limit = (name, max, windowMs) => (req, res, next) => {
 setInterval(() => hits.clear(), 3600e3).unref();
 
 // ── Données publiques
-const publicSite = () => {
-  const booking = getSetting('booking');
-  return {
-    info: getSetting('info'),
-    hours: getSetting('hours'),
-    menu: getSetting('menu'),
-    gallery: getSetting('gallery'),
-    booking: { enabled: booking.enabled, slots: booking.slots, maxParty: booking.maxParty, maxDaysAhead: booking.maxDaysAhead },
-    today: parisNow(),
-  };
-};
+const publicSite = () => ({
+  info: getSetting('info'),
+  hours: getSetting('hours'),
+  menu: getSetting('menu'),
+  gallery: getSetting('gallery'),
+  today: parisNow(),
+});
 app.get('/api/site', (req, res) => res.json(publicSite()));
-
-app.get('/api/availability', (req, res) => {
-  const { date } = req.query;
-  if (!isDate(String(date))) return res.status(400).json({ error: 'bad_date' });
-  res.json(availability(String(date)));
-});
-
-const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
-function readReservation(body, { admin = false } = {}) {
-  const booking = getSetting('booking');
-  const r = {
-    date: clean(body.date, 10), time: clean(body.time, 5), guests: Number.parseInt(body.guests, 10),
-    name: clean(body.name, 80), phone: clean(body.phone, 30), email: clean(body.email, 120),
-    message: clean(body.message, 600), lang: body.lang === 'en' ? 'en' : 'fr',
-  };
-  const errors = {};
-  if (!isDate(r.date)) errors.date = 'Choisissez une date.';
-  if (!isTime(r.time)) errors.time = 'Choisissez une heure.';
-  if (!(r.guests >= 1 && r.guests <= (admin ? 200 : booking.maxParty))) errors.guests = `Indiquez un nombre de personnes entre 1 et ${booking.maxParty}.`;
-  if (r.name.length < 2) errors.name = 'Indiquez votre nom.';
-  if (r.phone.replace(/\D/g, '').length < 8 && !(admin && !r.phone)) errors.phone = 'Indiquez un numéro de téléphone valide.';
-  if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email)) errors.email = "Cette adresse e-mail n'est pas valide.";
-  return { r, errors };
-}
-const insertReservation = db.prepare(`INSERT INTO reservations(date, time, guests, name, phone, email, message, admin_note, status, source, lang, created_at)
-  VALUES(@date, @time, @guests, @name, @phone, @email, @message, @admin_note, @status, @source, @lang, @created_at)`);
-
-app.post('/api/reservations', limit('book', 6, 15 * 60e3), (req, res) => {
-  if (req.body.website) return res.json({ ok: true, status: 'pending' }); // champ piège anti-robots
-  const { r, errors } = readReservation(req.body);
-  if (Object.keys(errors).length) return res.status(400).json({ error: 'invalid', errors });
-  const booking = getSetting('booking');
-  const result = db.transaction(() => {
-    const av = availability(r.date);
-    if (!av.open) return { error: av.reason };
-    const slot = av.slots.find((s) => s.time === r.time);
-    if (!slot) return { error: 'bad_slot' };
-    if (slot.left < r.guests) return { error: 'full' };
-    const row = { ...r, admin_note: '', status: booking.autoConfirm ? 'confirmed' : 'pending', source: 'web', created_at: new Date().toISOString() };
-    row.id = insertReservation.run(row).lastInsertRowid;
-    return { row };
-  })();
-  if (result.error) return res.status(409).json({ error: result.error });
-  mailRestaurant(result.row);
-  mailCustomer(result.row, result.row.status === 'confirmed' ? 'confirmed' : 'received');
-  res.json({ ok: true, status: result.row.status });
-});
 
 // ── Authentification admin
 const COOKIE = 'cb_admin';
@@ -355,7 +209,8 @@ const admin = express.Router();
 admin.use(requireAdmin);
 
 admin.get('/state', (req, res) => {
-  const out = { today: parisNow(), mail: !!(process.env.RESEND_API_KEY || process.env.SMTP_HOST) };
+  // La réservation en ligne est arrêtée : on signale seulement s'il reste d'anciennes demandes à exporter
+  const out = { today: parisNow(), oldReservations: db.prepare('SELECT COUNT(*) AS n FROM reservations').get().n };
   for (const key of CONTENT_KEYS) out[key] = getSetting(key);
   res.json(out);
 });
@@ -373,13 +228,6 @@ admin.put('/settings/:key', (req, res) => {
     for (const c of value.closures || []) {
       if (!isDate(c.from) || (c.to && !isDate(c.to))) return bad('Une date de fermeture est mal saisie.');
       if (c.to && c.to < c.from) return bad('Une fermeture se termine avant de commencer.');
-    }
-  }
-  if (key === 'booking') {
-    if (!Array.isArray(value.slots) || !value.slots.every(isTime)) return bad('Un créneau est mal saisi (format 19:30).');
-    value.slots = [...new Set(value.slots)].sort();
-    for (const k of ['maxCoversPerSlot', 'maxCoversPerService', 'maxParty', 'minLeadMinutes', 'maxDaysAhead']) {
-      value[k] = Math.max(0, Number.parseInt(value[k], 10) || 0);
     }
   }
   if ((key === 'menu' || key === 'gallery') && !Array.isArray(value)) return bad('Format inattendu.');
@@ -400,38 +248,7 @@ admin.put('/settings/:key', (req, res) => {
   res.json({ ok: true, value });
 });
 
-admin.get('/reservations', (req, res) => {
-  const from = isDate(String(req.query.from)) ? req.query.from : parisNow().date;
-  const to = isDate(String(req.query.to)) ? req.query.to : addDays(from, 365);
-  const rows = db.prepare('SELECT * FROM reservations WHERE date BETWEEN ? AND ? ORDER BY date, time, id').all(from, to);
-  const pending = db.prepare("SELECT COUNT(*) AS n FROM reservations WHERE status = 'pending' AND date >= ?").get(parisNow().date).n;
-  res.json({ rows, pending });
-});
-admin.post('/reservations', (req, res) => {
-  const { r, errors } = readReservation(req.body, { admin: true });
-  if (Object.keys(errors).length) return res.status(400).json({ error: 'invalid', errors });
-  const row = { ...r, admin_note: clean(req.body.admin_note, 600), status: 'confirmed', source: 'admin', created_at: new Date().toISOString() };
-  row.id = insertReservation.run(row).lastInsertRowid;
-  res.json({ ok: true, row });
-});
-admin.patch('/reservations/:id', (req, res) => {
-  const row = db.prepare('SELECT * FROM reservations WHERE id = ?').get(req.params.id);
-  if (!row) return res.status(404).json({ error: 'not_found' });
-  const b = req.body;
-  const next = { ...row };
-  if (b.status && ['pending', 'confirmed', 'declined', 'cancelled'].includes(b.status)) next.status = b.status;
-  if (b.admin_note !== undefined) next.admin_note = clean(b.admin_note, 600);
-  if (b.date && isDate(b.date)) next.date = b.date;
-  if (b.time && isTime(b.time)) next.time = b.time;
-  if (b.guests && Number(b.guests) >= 1) next.guests = Number.parseInt(b.guests, 10);
-  db.prepare('UPDATE reservations SET status=@status, admin_note=@admin_note, date=@date, time=@time, guests=@guests WHERE id=@id').run(next);
-  if (next.status !== row.status && b.notify !== false && (next.status === 'confirmed' || next.status === 'declined')) mailCustomer(next, next.status);
-  res.json({ ok: true, row: next });
-});
-admin.delete('/reservations/:id', (req, res) => {
-  db.prepare('DELETE FROM reservations WHERE id = ?').run(req.params.id);
-  res.json({ ok: true });
-});
+// Export des anciennes demandes de réservation en ligne (le service est arrêté)
 admin.get('/reservations.csv', (req, res) => {
   const rows = db.prepare('SELECT * FROM reservations ORDER BY date, time').all();
   const cols = ['date', 'time', 'guests', 'name', 'phone', 'email', 'status', 'message', 'admin_note', 'source', 'created_at'];
@@ -466,40 +283,34 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
 
 // ── Pages
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const jsonForHtml = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-function jsonLd(site) {
-  const { info, hours, menu } = site;
-  return {
-    '@context': 'https://schema.org', '@type': 'Restaurant',
-    name: `${info.name} ${info.byline}`, url: SITE_URL, telephone: info.phone,
-    image: `${SITE_URL}/img/marmotte-enseigne-1400.jpg`, logo: `${SITE_URL}/img/logo-couleur.png`,
-    servesCuisine: ['Savoyarde', 'Française', 'Pizza', 'Crêperie'],
-    acceptsReservations: 'True',
-    address: { '@type': 'PostalAddress', streetAddress: info.address1, postalCode: info.postal, addressLocality: info.city, addressCountry: 'FR' },
-    geo: { '@type': 'GeoCoordinates', latitude: info.lat, longitude: info.lng },
-    openingHoursSpecification: hours.week.flatMap((d, i) => (d.closed ? [] : (d.ranges || []).map((g) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[i], opens: g.from, closes: g.to })))),
-    hasMenu: { '@type': 'Menu', hasMenuSection: menu.map((c) => ({ '@type': 'MenuSection', name: c.title, hasMenuItem: c.items.map((it) => ({ '@type': 'MenuItem', name: it.name })) })) },
-    sameAs: [info.facebook, info.instagram, info.tripadvisor].filter(Boolean),
-    ...(Number(String((info.reviews || {}).googleRating || '').replace(',', '.')) && Number((info.reviews || {}).googleCount)
-      ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: String(info.reviews.googleRating).replace(',', '.'), bestRating: '5', reviewCount: String(info.reviews.googleCount) } } : {}),
-  };
-}
 const indexTpl = () => fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
-let cachedIndex = PROD ? indexTpl() : null;
-app.get('/', (req, res) => {
-  const site = publicSite();
-  const html = (cachedIndex || indexTpl())
-    .replace('<!--SITE_DATA-->', `<script type="application/json" id="site-data">${jsonForHtml(site)}</script>`)
-    .replace('<!--JSONLD-->', `<script type="application/ld+json">${jsonForHtml(jsonLd(site))}</script>`)
-    .replaceAll('{{SITE_URL}}', SITE_URL);
-  res.set('Cache-Control', 'no-cache').type('html').send(html);
-});
+const cachedIndex = PROD ? indexTpl() : null;
+const sendPage = (lang) => (req, res) => {
+  if (req.path !== (lang === 'en' ? '/en' : '/')) return res.redirect(301, lang === 'en' ? '/en' : '/');
+  res.set({ 'Cache-Control': 'no-cache', 'Content-Language': lang }).type('html').send(render.page(cachedIndex || indexTpl(), publicSite(), lang, SITE_URL));
+};
+app.get('/', sendPage('fr'));
+app.get('/en', sendPage('en'));
+app.get(['/index.html', '/fr', '/fr/'], (req, res) => res.redirect(301, '/'));
 app.get('/admin', (req, res) => res.set('Cache-Control', 'no-store').sendFile(path.join(__dirname, 'public', 'admin.html')));
 app.get('/mentions-legales', (req, res) => res.type('html').send(legal.mentions(getSetting('info'), esc)));
 app.get('/confidentialite', (req, res) => res.type('html').send(legal.privacy(getSetting('info'), esc)));
-app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${SITE_URL}/sitemap.xml\n`));
-app.get('/sitemap.xml', (req, res) => res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE_URL}/</loc></url>\n<url><loc>${SITE_URL}/mentions-legales</loc></url>\n<url><loc>${SITE_URL}/confidentialite</loc></url>\n</urlset>\n`));
+// Les moteurs de recherche et les assistants IA sont les bienvenus ; seuls l'admin et l'API restent à l'écart
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'MistralAI-User', 'meta-externalagent', 'CCBot'];
+app.get('/robots.txt', (req, res) => res.type('text').send(
+  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin\nDisallow: /api/\n`).join('\n')}\nSitemap: ${SITE_URL}/sitemap.xml\n`));
+const STARTED = new Date().toISOString().slice(0, 10);
+app.get('/sitemap.xml', (req, res) => {
+  const alt = `<xhtml:link rel="alternate" hreflang="fr" href="${SITE_URL}/"/><xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`;
+  const images = [...new Set(['/img/marmotte-enseigne-1400.jpg', ...getSetting('gallery').map((g) => g.src), ...(getSetting('info').menuFiles || []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f.src)).map((f) => f.src)])]
+    .map((src) => `<image:image><image:loc>${render.esc(SITE_URL + src)}</image:loc></image:image>`).join('');
+  res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
+    + `<url><loc>${SITE_URL}/</loc><lastmod>${STARTED}</lastmod>${alt}${images}</url>\n<url><loc>${SITE_URL}/en</loc><lastmod>${STARTED}</lastmod>${alt}</url>\n</urlset>\n`);
+});
+app.get('/llms.txt', (req, res) => res.set('Cache-Control', 'no-cache').type('text/plain; charset=utf-8').send(render.llmsTxt(publicSite(), SITE_URL)));
+// IndexNow : la clé publique qui prouve que les adresses signalées à Bing et consorts sont bien celles du site
+const INDEXNOW_KEY = 'c7b1d04e9f6a4c2b8e35a1d7f09b6c42';
+app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => res.type('text').send(INDEXNOW_KEY));
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 
 app.use('/media', express.static(UPLOAD_DIR, { maxAge: '30d', immutable: true }));
@@ -515,10 +326,20 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
   res.status(500).json({ error: 'server' });
 });
 
-// RGPD : on ne garde pas les réservations de plus de 13 mois
+// RGPD : les anciennes demandes de réservation en ligne sont effacées au bout de 13 mois
 const purge = () => db.prepare('DELETE FROM reservations WHERE date < ?').run(addDays(parisNow().date, -396));
 purge();
 setInterval(purge, 24 * 3600e3).unref();
 
 process.on('uncaughtException', (err) => { console.error('[fatal]', err); process.exit(1); });
-app.listen(PORT, '0.0.0.0', () => console.log(`[boot] Le Chardon Bleu écoute sur le port ${PORT} (admin : /admin)`));
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`[boot] Le Chardon Bleu écoute sur le port ${PORT} (admin : /admin)`);
+  console.log(`[boot] anciennes réservations en base : ${db.prepare('SELECT COUNT(*) AS n FROM reservations').get().n}`);
+  // À chaque mise en ligne, on signale les pages aux moteurs qui suivent IndexNow (Bing, et donc Copilot et ChatGPT)
+  if (PROD && !/localhost|127\.0\.0\.1|railway\.app/.test(SITE_HOST)) {
+    fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(10e3),
+      body: JSON.stringify({ host: SITE_HOST, key: INDEXNOW_KEY, keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`, urlList: [`${SITE_URL}/`, `${SITE_URL}/en`, `${SITE_URL}/llms.txt`] }),
+    }).then((r) => console.log(`[indexnow] ${r.status}`)).catch((err) => console.log(`[indexnow] ${err.message}`));
+  }
+});
