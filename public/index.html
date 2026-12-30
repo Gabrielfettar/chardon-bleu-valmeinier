@@ -7,9 +7,7 @@
 <meta name="description" content="{{t:meta.desc}}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="{{URL}}">
-<link rel="alternate" hreflang="fr" href="{{SITE_URL}}/">
-<link rel="alternate" hreflang="en" href="{{SITE_URL}}/en">
-<link rel="alternate" hreflang="x-default" href="{{SITE_URL}}/">
+<!--ssr:hreflang-->
 <meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="Le Chardon Bleu by La Marmotte Affamée">
 <meta property="og:title" content="{{t:meta.title}}">
@@ -18,7 +16,7 @@
 <meta property="og:image:alt" content="{{t:house.alt1}}">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:locale" content="{{OG_LOCALE}}">
-<meta property="og:locale:alternate" content="{{OG_LOCALE_ALT}}">
+<!--ssr:ogLocales-->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="FR-73">
 <meta name="geo.placename" content="Valmeinier 1800">
@@ -45,9 +43,9 @@
     <a href="#carte">{{t:nav.menu}}</a>
     <a href="#photos">{{t:nav.photos}}</a>
     <a href="#horaires">{{t:nav.hours}}</a>
+    <span class="langs" role="group" aria-label="{{t:langs.label}}"><!--ssr:langs--></span>
   </nav>
   <div class="top-actions">
-    <a class="lang" href="{{OTHER_URL}}" hreflang="{{t:lang.code}}" aria-label="{{t:lang.switch}}">{{t:lang.other}}</a>
     <a class="btn btn-cheese btn-small top-call" data-tel href="{{TEL_HREF}}">{{t:cta.call}}</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span>{{t:nav.toggle}}</span></button>
   </div>
@@ -165,6 +163,7 @@
   <div class="foot-col" id="foot-address"><!--ssr:footAddress--></div>
   <div class="foot-col" id="foot-social"></div>
   <div class="foot-legal">
+    <span class="langs" role="group" aria-label="{{t:langs.label}}"><!--ssr:langs--></span>
     <a href="/mentions-legales">{{t:foot.legal}}</a>
     <a href="/confidentialite">{{t:foot.privacy}}</a>
     <a href="/admin" rel="nofollow">{{t:foot.admin}}</a>

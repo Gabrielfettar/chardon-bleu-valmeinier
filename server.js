@@ -292,12 +292,33 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'not_found' }));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const indexTpl = () => fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
 const cachedIndex = PROD ? indexTpl() : null;
+const LANGS = ['fr', 'en', 'nl', 'de'];
+const pathFor = (lang) => (lang === 'fr' ? '/' : `/${lang}`);
+// Robots et aperçus de liens : toujours la page demandée, jamais de redirection selon la langue
+const BOTS = /bot\b|bot[\/;) ]|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|google-inspectiontool|googleother|mediapartners|apis-google|feedfetcher|gpt|claude|anthropic|perplexity|openai|bytespider|ia_archiver|lighthouse|pagespeed|headless|curl|wget|python|node-fetch|axios/i;
+// Langue du visiteur : son choix s'il a déjà cliqué sur une langue (cookie cb_lang), sinon celle de son navigateur
+function visitorLang(req) {
+  const chosen = readCookie(req, 'cb_lang');
+  if (LANGS.includes(chosen)) return chosen;
+  const ua = req.get('user-agent') || '';
+  const header = req.get('accept-language');
+  if (!ua || BOTS.test(ua) || !header) return 'fr';
+  const wanted = header.split(',').map((part) => { const [tag, q] = part.trim().split(';q='); return { tag: tag.toLowerCase().slice(0, 2), q: q === undefined ? 1 : Number(q) || 0 }; })
+    .filter((x) => x.q > 0).sort((x, y) => y.q - x.q);
+  const match = wanted.find((x) => LANGS.includes(x.tag));
+  return match ? match.tag : 'en'; // ni français, ni anglais, ni néerlandais, ni allemand : l'anglais
+}
 const sendPage = (lang) => (req, res) => {
-  if (req.path !== (lang === 'en' ? '/en' : '/')) return res.redirect(301, lang === 'en' ? '/en' : '/');
+  if (req.path !== pathFor(lang)) return res.redirect(301, pathFor(lang));
+  if (lang === 'fr') {
+    // Seule l'adresse d'accueil s'adapte au visiteur ; /en, /nl et /de s'affichent toujours tels quels
+    res.vary('Accept-Language').vary('Cookie');
+    const best = visitorLang(req);
+    if (best !== 'fr') return res.redirect(302, pathFor(best));
+  }
   res.set({ 'Cache-Control': 'no-cache', 'Content-Language': lang }).type('html').send(render.page(cachedIndex || indexTpl(), publicSite(), lang, SITE_URL));
 };
-app.get('/', sendPage('fr'));
-app.get('/en', sendPage('en'));
+for (const lang of LANGS) app.get(pathFor(lang), sendPage(lang));
 app.get(['/index.html', '/fr', '/fr/'], (req, res) => res.redirect(301, '/'));
 app.get('/admin', (req, res) => res.set('Cache-Control', 'no-store').sendFile(path.join(__dirname, 'public', 'admin.html')));
 app.get('/mentions-legales', (req, res) => res.type('html').send(legal.mentions(getSetting('info'), esc)));
@@ -308,11 +329,11 @@ app.get('/robots.txt', (req, res) => res.type('text').send(
   `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin\nDisallow: /api/\n`).join('\n')}\nSitemap: ${SITE_URL}/sitemap.xml\n`));
 const STARTED = new Date().toISOString().slice(0, 10);
 app.get('/sitemap.xml', (req, res) => {
-  const alt = `<xhtml:link rel="alternate" hreflang="fr" href="${SITE_URL}/"/><xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/en"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`;
+  const alt = [...LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${render.urlFor(SITE_URL, l)}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`].join('');
   const images = [...new Set(['/img/marmotte-enseigne-1400.jpg', ...getSetting('gallery').map((g) => g.src), ...(getSetting('info').menuFiles || []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f.src)).map((f) => f.src)])]
     .map((src) => `<image:image><image:loc>${render.esc(SITE_URL + src)}</image:loc></image:image>`).join('');
   res.type('xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
-    + `<url><loc>${SITE_URL}/</loc><lastmod>${STARTED}</lastmod>${alt}${images}</url>\n<url><loc>${SITE_URL}/en</loc><lastmod>${STARTED}</lastmod>${alt}</url>\n</urlset>\n`);
+    + `${LANGS.map((l) => `<url><loc>${render.urlFor(SITE_URL, l)}</loc><lastmod>${STARTED}</lastmod>${alt}${l === 'fr' ? images : ''}</url>`).join('\n')}\n</urlset>\n`);
 });
 app.get('/llms.txt', (req, res) => res.set('Cache-Control', 'no-cache').type('text/plain; charset=utf-8').send(render.llmsTxt(publicSite(), SITE_URL)));
 // IndexNow : la clé publique qui prouve que les adresses signalées à Bing et consorts sont bien celles du site
@@ -346,7 +367,7 @@ app.listen(PORT, '0.0.0.0', () => {
   if (PROD && !/localhost|127\.0\.0\.1|railway\.app/.test(SITE_HOST)) {
     fetch('https://api.indexnow.org/indexnow', {
       method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(10e3),
-      body: JSON.stringify({ host: SITE_HOST, key: INDEXNOW_KEY, keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`, urlList: [`${SITE_URL}/`, `${SITE_URL}/en`, `${SITE_URL}/llms.txt`] }),
+      body: JSON.stringify({ host: SITE_HOST, key: INDEXNOW_KEY, keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`, urlList: [...LANGS.map((l) => render.urlFor(SITE_URL, l)), `${SITE_URL}/llms.txt`] }),
     }).then((r) => console.log(`[indexnow] ${r.status}`)).catch((err) => console.log(`[indexnow] ${err.message}`));
   }
 });

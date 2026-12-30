@@ -61,7 +61,7 @@ exports.privacy = (info, esc) => {
 <h2>Anciennes demandes en ligne</h2>
 <p>Le site a proposé un temps la réservation en ligne. Les demandes reçues à cette époque sont effacées automatiquement au plus tard 13 mois après la date du repas.</p>
 <h2>Cookies</h2>
-<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. La carte d'accès est fournie par OpenStreetMap et ne se charge que si vous la demandez.</p>
+<p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Un seul cookie peut être déposé : si vous choisissez une langue (français, anglais, néerlandais ou allemand), il retient ce choix pendant un an pour vous afficher le site dans cette langue à chaque visite. Sans ce choix, le site s'affiche dans la langue de votre navigateur. La carte d'accès est fournie par OpenStreetMap et ne se charge que si vous la demandez.</p>
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à consulter, corriger ou effacer vos informations ${contact}par téléphone au ${esc(info.phone)}. Responsable du traitement : ${esc(l.company || info.name)}${l.siege ? `, ${esc(l.siege)}` : ''}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>`);
 };

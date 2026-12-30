@@ -44,7 +44,7 @@
       'status.openUntil': "Ouvert jusqu'à {t}", 'status.opensAt': 'Fermé pour le moment, ouvre à {t}', 'status.opensTomorrow': 'Fermé, ouvre demain à {t}', 'status.opensDay': 'Fermé, ouvre {d} à {t}', 'status.closed': 'Fermé en ce moment',
       'closure.one': 'Fermé le {a}', 'closure.range': 'Fermé du {a} au {b}',
       'lb.label': 'Photo agrandie', 'lb.close': 'Fermer', 'lb.prev': 'Photo précédente', 'lb.next': 'Photo suivante',
-      'lang.other': 'EN', 'lang.code': 'en', 'lang.switch': 'English version',
+      'langs.label': 'Langue',
       'hours.allWeek': 'tous les jours, de {a} à {b}', 'hours.allWeekShort': '7j/7, {a}-{b}', 'hours.varies': 'selon les horaires affichés sur cette page', 'hours.variesShort': 'toute la semaine',
       'faq.fondueFrom': ', à partir de {p} par personne', 'faq.kidsPrice': ', à {p}',
     },
@@ -87,9 +87,97 @@
       'status.openUntil': 'Open until {t}', 'status.opensAt': 'Closed right now, opens at {t}', 'status.opensTomorrow': 'Closed, opens tomorrow at {t}', 'status.opensDay': 'Closed, opens {d} at {t}', 'status.closed': 'Closed right now',
       'closure.one': 'Closed on {a}', 'closure.range': 'Closed from {a} to {b}',
       'lb.label': 'Enlarged photo', 'lb.close': 'Close', 'lb.prev': 'Previous photo', 'lb.next': 'Next photo',
-      'lang.other': 'FR', 'lang.code': 'fr', 'lang.switch': 'Version française',
+      'langs.label': 'Language',
       'hours.allWeek': 'every day, from {a} to {b}', 'hours.allWeekShort': 'daily, {a}-{b}', 'hours.varies': 'at the times shown on this page', 'hours.variesShort': 'all week',
       'faq.fondueFrom': ', from {p} per person', 'faq.kidsPrice': ', {p}',
+    },
+    nl: {
+      'meta.title': 'Le Chardon Bleu – Savoyaards restaurant in Valmeinier 1800',
+      'meta.desc': 'Restaurant direct aan de piste in Valmeinier 1800: huisgemaakte familiekeuken, kaasfondue, raclette, groot verwarmd terras. Open {hoursShort}. Tel. {telIntl}.',
+      'og.desc': 'Honger als een marmot, aan de voet van de pistes van Valmeinier 1800. Reserveren kan telefonisch: {telIntl}.',
+      skip: 'Naar de menukaart',
+      'nav.house': 'Het huis', 'nav.menu': 'Menukaart', 'nav.photos': "Foto's en video's", 'nav.hours': 'Tijden en route', 'nav.toggle': 'Menu',
+      'cta.call': 'Reserveer: {telIntl}', 'cta.menu': 'Bekijk de kaart',
+      'hero.kicker': 'Le Chardon Bleu, Savoyaards restaurant in Valmeinier 1800',
+      'hero.title': 'Honger als een marmot, aan de voet van de piste.',
+      'hero.lead': 'Direct aan de piste, met een groot verwarmd en overdekt terras. Tartiflette, kaasfondue en raclette, pizza tijdens de lunch, crêpes en wafels de hele dag.',
+      'video.pause': 'Video pauzeren', 'video.play': 'Video afspelen',
+      'video.label': 'Le Chardon Bleu in beeld: de ingang via het terras, de parasols die opengaan, daarna de keuken, de zaal en de piste van Valmeinier 1800',
+      'house.title': 'Een familierestaurant aan de voet van de piste.',
+      'house.p1': 'Guillaume en Séverine hebben Le Chardon Bleu overgenomen, direct aan de piste in Valmeinier 1800, en gaven het een bijnaam: la Marmotte Affamée, de hongerige marmot. Het is een familierestaurant waar het hele team je ontvangt alsof je thuiskomt, altijd goedgehumeurd.',
+      'house.p2': 'De keuken is huisgemaakt en familiair, van de reblochonsaus op de Savoyaardse burger tot de chocolademousse. Je skiet tot aan de deur, schuift aan in de houten zaal of op het grote verwarmde en overdekte terras met uitzicht op de piste, en neemt de tijd.',
+      'house.motto': 'Hier geen dieet, alleen draderige kaas en smeltend geluk.',
+      'house.alt1': 'De marmot van Le Chardon Bleu voor het uithangbord en de menukaart van het restaurant, in Valmeinier 1800',
+      'house.alt2': 'Een hoekje van de houten eetzaal, met bank',
+      'house.alt3': 'De bar van Le Chardon Bleu',
+      'menu.title': 'De menukaart', 'menu.lead': 'Eerst de recepten uit de Savoie, en voor iedereen aan tafel iets lekkers.',
+      'menu.foot': 'De kaart kan in de loop van het seizoen veranderen. De allergenenlijst ligt ter inzage aan de bar.', 'menu.real': 'Tik op een pagina om die groot te lezen.', 'menu.text': 'Lees de kaart als tekst, met prijzen',
+      'menu.file': 'Open de kaart als pdf', 'menu.page': 'Menukaart van Le Chardon Bleu, pagina {n}',
+      'photos.title': "In foto's en video's", 'video.visit': 'Rondgang door het restaurant, van de keuken tot de piste', 'video.terrace': 'Het terras en de parasols',
+      'hours.title': 'Openingstijden', 'hours.everyday': 'Elke dag geopend, van {a} tot {b} uur', 'hours.week': 'Onze openingstijden deze week', 'hours.closed': 'Gesloten',
+      'hours.note': "Pizza en snacks tijdens de lunch, fondue en raclette 's avonds. Crêpes en wafels de hele dag.",
+      'reviews.google': '{r}/5 op Google, meer dan {n} reviews', 'reviews.googleShort': '{r}/5 op Google', 'reviews.trip': '{r}/5 op Tripadvisor',
+      'access.title': 'Zo vind je ons in Valmeinier 1800',
+      'access.p': 'Midden in Valmeinier 1800, direct aan de piste: vanaf de piste ski je zo het grote verwarmde en overdekte terras op. Parkeren kan vlakbij.',
+      'access.route': 'Route openen', 'access.map': 'Kaart tonen',
+      'facts.label': 'Goed om te weten',
+      'facts.terrace': 'Groot verwarmd en overdekt terras, 130 plaatsen', 'facts.room': 'Eetzaal met 45 plaatsen', 'facts.dogs': 'Honden welkom', 'facts.sport': 'Sportwedstrijden op het scherm', 'facts.pay': 'Kaart, contant, Franse vakantie- en maaltijdcheques',
+      'book.title': 'Een tafel reserveren',
+      'book.p1': "Reserveren doe je telefonisch. 's Avonds zitten de tafels snel vol, zeker voor fondue en raclette: één telefoontje en het is geregeld.",
+      'book.p2': 'Voor de lunch hoef je niet te reserveren: kom gewoon langs, het grote verwarmde terras wacht op je.',
+      'book.call': 'Bel het restaurant', 'book.open': 'Open {hours}.',
+      'faq.title': 'Uit eten in Valmeinier 1800: veelgestelde vragen',
+      'foot.legal': 'Juridische informatie', 'foot.privacy': 'Privacy', 'foot.admin': 'Inloggen eigenaar', 'dock.call': 'Bel om te reserveren',
+      'status.openUntil': 'Open tot {t} uur', 'status.opensAt': 'Nu gesloten, open om {t} uur', 'status.opensTomorrow': 'Gesloten, morgen open om {t} uur', 'status.opensDay': 'Gesloten, {d} open om {t} uur', 'status.closed': 'Nu gesloten',
+      'closure.one': 'Gesloten op {a}', 'closure.range': 'Gesloten van {a} tot en met {b}',
+      'lb.label': 'Vergrote foto', 'lb.close': 'Sluiten', 'lb.prev': 'Vorige foto', 'lb.next': 'Volgende foto',
+      'langs.label': 'Taal',
+      'hours.allWeek': 'elke dag, van {a} tot {b} uur', 'hours.allWeekShort': 'dagelijks, {a}-{b} uur', 'hours.varies': 'op de tijden die op deze pagina staan', 'hours.variesShort': 'de hele week',
+      'faq.fondueFrom': ', vanaf {p} per persoon', 'faq.kidsPrice': ', {p}',
+    },
+    de: {
+      'meta.title': 'Le Chardon Bleu – Savoyer Restaurant in Valmeinier 1800',
+      'meta.desc': 'Restaurant direkt an der Piste in Valmeinier 1800: hausgemachte Familienküche, Käsefondue, Raclette, große beheizte Terrasse. Geöffnet {hoursShort}. Tel. {telIntl}.',
+      'og.desc': 'Hunger wie ein Murmeltier, am Fuß der Pisten von Valmeinier 1800. Reservierung telefonisch: {telIntl}.',
+      skip: 'Zur Speisekarte',
+      'nav.house': 'Das Haus', 'nav.menu': 'Speisekarte', 'nav.photos': 'Fotos und Videos', 'nav.hours': 'Zeiten und Anfahrt', 'nav.toggle': 'Menü',
+      'cta.call': 'Reservieren: {telIntl}', 'cta.menu': 'Zur Speisekarte',
+      'hero.kicker': 'Le Chardon Bleu, Savoyer Restaurant in Valmeinier 1800',
+      'hero.title': 'Hunger wie ein Murmeltier, direkt an der Piste.',
+      'hero.lead': 'Direkt an der Piste, mit großer beheizter und überdachter Terrasse. Tartiflette, Käsefondue und Raclette, mittags Pizza, Crêpes und Waffeln den ganzen Tag.',
+      'video.pause': 'Video anhalten', 'video.play': 'Video abspielen',
+      'video.label': 'Le Chardon Bleu im Video: der Eingang über die Terrasse, die Sonnenschirme, die sich öffnen, dann Küche, Gastraum und die Piste von Valmeinier 1800',
+      'house.title': 'Ein Familienbetrieb direkt an der Piste.',
+      'house.p1': 'Guillaume und Séverine haben das Chardon Bleu direkt an der Piste von Valmeinier 1800 übernommen und ihm einen Spitznamen gegeben: la Marmotte Affamée, das hungrige Murmeltier. Es ist ein Familienrestaurant, in dem das ganze Team Sie gut gelaunt empfängt, wie zu Hause.',
+      'house.p2': 'Die Küche ist hausgemacht und familiär, von der Reblochon-Sauce des Savoyer Burgers bis zur Mousse au Chocolat. Man fährt mit den Skiern bis vor die Tür, nimmt im holzgetäfelten Gastraum oder auf der großen beheizten und überdachten Terrasse mit Blick auf die Pisten Platz und lässt sich Zeit.',
+      'house.motto': 'Hier gibt es keine Diät, nur Käse, der Fäden zieht, und Glück, das schmilzt.',
+      'house.alt1': 'Das Murmeltier des Chardon Bleu vor dem Schild und der Speisekarte des Restaurants in Valmeinier 1800',
+      'house.alt2': 'Eine Ecke des holzgetäfelten Gastraums mit Sitzbank',
+      'house.alt3': 'Die Bar des Chardon Bleu',
+      'menu.title': 'Die Speisekarte', 'menu.lead': 'Zuerst die Rezepte aus Savoyen, und für jeden am Tisch ist etwas dabei.',
+      'menu.foot': 'Die Karte kann sich im Laufe der Saison ändern. Die Allergenliste liegt an der Bar aus.', 'menu.real': 'Tippen Sie auf eine Seite, um sie groß zu lesen.', 'menu.text': 'Die Karte als Text lesen, mit Preisen',
+      'menu.file': 'Speisekarte als PDF öffnen', 'menu.page': 'Speisekarte des Chardon Bleu, Seite {n}',
+      'photos.title': 'In Fotos und Videos', 'video.visit': 'Rundgang durch das Restaurant, von der Küche bis zur Piste', 'video.terrace': 'Die Terrasse und ihre Sonnenschirme',
+      'hours.title': 'Öffnungszeiten', 'hours.everyday': 'Täglich geöffnet, von {a} bis {b} Uhr', 'hours.week': 'Unsere Öffnungszeiten diese Woche', 'hours.closed': 'Geschlossen',
+      'hours.note': 'Mittags Pizza und Snacks, abends Fondue und Raclette. Crêpes und Waffeln den ganzen Tag.',
+      'reviews.google': '{r}/5 bei Google, über {n} Bewertungen', 'reviews.googleShort': '{r}/5 bei Google', 'reviews.trip': '{r}/5 bei Tripadvisor',
+      'access.title': 'So finden Sie uns in Valmeinier 1800',
+      'access.p': 'Mitten in Valmeinier 1800, direkt an der Piste: Von der Piste fahren Sie direkt auf die große beheizte und überdachte Terrasse. Parkplätze in der Nähe.',
+      'access.route': 'Route öffnen', 'access.map': 'Karte anzeigen',
+      'facts.label': 'Gut zu wissen',
+      'facts.terrace': 'Große beheizte und überdachte Terrasse, 130 Plätze', 'facts.room': 'Gastraum mit 45 Plätzen', 'facts.dogs': 'Hunde willkommen', 'facts.sport': 'Sportübertragungen', 'facts.pay': 'Karte, Bargeld, französische Urlaubs- und Essensgutscheine',
+      'book.title': 'Tisch reservieren',
+      'book.p1': 'Reservierungen nehmen wir telefonisch entgegen. Abends sind die Tische schnell vergeben, vor allem für Fondue und Raclette: ein Anruf, und Ihr Tisch ist notiert.',
+      'book.p2': 'Mittags brauchen Sie nicht zu reservieren: Kommen Sie einfach vorbei, die große beheizte Terrasse wartet auf Sie.',
+      'book.call': 'Restaurant anrufen', 'book.open': 'Geöffnet {hours}.',
+      'faq.title': 'Essen gehen in Valmeinier 1800: häufige Fragen',
+      'foot.legal': 'Impressum', 'foot.privacy': 'Datenschutz', 'foot.admin': 'Login für den Inhaber', 'dock.call': 'Anrufen und reservieren',
+      'status.openUntil': 'Geöffnet bis {t} Uhr', 'status.opensAt': 'Zurzeit geschlossen, öffnet um {t} Uhr', 'status.opensTomorrow': 'Geschlossen, öffnet morgen um {t} Uhr', 'status.opensDay': 'Geschlossen, öffnet {d} um {t} Uhr', 'status.closed': 'Zurzeit geschlossen',
+      'closure.one': 'Geschlossen am {a}', 'closure.range': 'Geschlossen vom {a} bis {b}',
+      'lb.label': 'Vergrößertes Foto', 'lb.close': 'Schließen', 'lb.prev': 'Vorheriges Foto', 'lb.next': 'Nächstes Foto',
+      'langs.label': 'Sprache',
+      'hours.allWeek': 'täglich von {a} bis {b} Uhr', 'hours.allWeekShort': 'täglich {a}-{b} Uhr', 'hours.varies': 'zu den auf dieser Seite angegebenen Zeiten', 'hours.variesShort': 'die ganze Woche',
+      'faq.fondueFrom': ', ab {p} pro Person', 'faq.kidsPrice': ', {p}',
     },
   };
 
@@ -119,16 +207,76 @@
       ['Are dogs allowed?', 'Yes, dogs are welcome.'],
       ['Which payment methods are accepted?', 'Bank cards, cash, French holiday vouchers (Chèques-Vacances) and meal vouchers.'],
     ],
+    nl: [
+      ['Waar kun je eten in Valmeinier 1800?', 'Le Chardon Bleu by La Marmotte Affamée is een Savoyaards familierestaurant direct aan de piste in Valmeinier 1800, op het adres {address}. De keuken is huisgemaakt en familiair: tartiflette, croziflette, kaasfondue, raclette en reblochonnade, maar ook burgers, salades, pizza tijdens de lunch, crêpes en wafels. Het restaurant is open {hours}.'],
+      ['Moet je reserveren bij Le Chardon Bleu?', "Voor de lunch niet: kom gewoon langs. 's Avonds is reserveren aan te raden, zeker voor fondue of raclette. Reserveren kan alleen telefonisch, via {telIntl}."],
+      ['Waar eet je kaasfondue of raclette in Valmeinier 1800?', "Bij Le Chardon Bleu, 's avonds: Savoyaardse kaasfondue naturel, met morieljes, met eekhoorntjesbrood of met truffel{fondueFrom}, traditionele raclette met kaas uit Valloire en reblochonnade. Deze gerechten worden geserveerd vanaf 2 personen."],
+      ['Wat zijn de openingstijden?', "Le Chardon Bleu is open {hours}. Pizza is er tijdens de lunch; fondue, raclette en reblochonnade 's avonds; crêpes en wafels de hele dag."],
+      ["Kun je er op ski's naartoe?", 'Ja. Het restaurant ligt direct aan de piste in Valmeinier 1800: vanaf de piste ski je zo het terras op. De houten eetzaal telt 45 plaatsen.'],
+      ['Is er een terras?', 'Ja, een groot verwarmd en overdekt terras met uitzicht op de pistes van Valmeinier 1800. Er zijn 130 plaatsen: je zit er lekker warm, ook midden in de winter.'],
+      ['Zijn er vegetarische gerechten?', 'Ja: een vegetarische burger, een vegetarische pizza, de pizza Margherita, de pizza vier kazen en de Savoyaardse kaasfondue naturel.'],
+      ['Is er een kindermenu?', 'Ja, voor kinderen tot en met 11 jaar{kidsPrice}: limonadesiroop, een gehaktbiefstuk of nuggets met huisgemaakte friet, daarna een bolletje ijs of een kleine huisgemaakte chocolademousse.'],
+      ['Zijn honden welkom?', 'Ja, honden zijn welkom.'],
+      ['Hoe kun je betalen?', 'Met kaart, contant, en met Franse vakantiecheques (Chèques-Vacances) en maaltijdcheques.'],
+    ],
+    de: [
+      ['Wo kann man in Valmeinier 1800 essen?', 'Le Chardon Bleu by La Marmotte Affamée ist ein familiengeführtes Savoyer Restaurant direkt an der Piste von Valmeinier 1800, Adresse: {address}. Die Küche ist hausgemacht und familiär: Tartiflette, Croziflette, Käsefondue, Raclette und Reblochonnade, dazu Burger, Salate, mittags Pizza, Crêpes und Waffeln. Das Restaurant ist {hours} geöffnet.'],
+      ['Muss man im Chardon Bleu reservieren?', 'Mittags nicht: Kommen Sie einfach vorbei. Abends empfehlen wir eine Reservierung, vor allem für Fondue oder Raclette. Reservierungen sind nur telefonisch möglich, unter {telIntl}.'],
+      ['Wo gibt es Käsefondue oder Raclette in Valmeinier 1800?', 'Im Chardon Bleu, abends: Savoyer Käsefondue natur, mit Morcheln, mit Steinpilzen oder mit Trüffel{fondueFrom}, traditionelles Raclette mit Käse aus Valloire und Reblochonnade. Diese Gerichte werden ab 2 Personen serviert.'],
+      ['Wie sind die Öffnungszeiten?', 'Das Chardon Bleu ist {hours} geöffnet. Pizza gibt es mittags; Fondue, Raclette und Reblochonnade abends; Crêpes und Waffeln den ganzen Tag.'],
+      ['Kommt man mit Skiern direkt zum Restaurant?', 'Ja. Das Restaurant liegt direkt an der Piste von Valmeinier 1800: Von der Piste fahren Sie direkt auf die Terrasse. Der holzgetäfelte Gastraum hat 45 Plätze.'],
+      ['Gibt es eine Terrasse?', 'Ja, eine große beheizte und überdachte Terrasse mit Blick auf die Pisten von Valmeinier 1800. Sie hat 130 Plätze: Man sitzt dort auch mitten im Winter im Warmen.'],
+      ['Gibt es vegetarische Gerichte?', 'Ja: einen vegetarischen Burger, eine vegetarische Pizza, die Pizza Margherita, die Vier-Käse-Pizza und das Savoyer Käsefondue natur.'],
+      ['Gibt es ein Kindermenü?', 'Ja, für Kinder bis 11 Jahre{kidsPrice}: ein Sirupgetränk, Hacksteak oder Nuggets mit hausgemachten Pommes frites, danach eine Kugel Eis oder eine kleine hausgemachte Mousse au Chocolat.'],
+      ['Sind Hunde erlaubt?', 'Ja, Hunde sind willkommen.'],
+      ['Welche Zahlungsmittel werden akzeptiert?', 'Karte, Bargeld sowie französische Urlaubsgutscheine (Chèques-Vacances) und Essensgutscheine.'],
+    ],
   };
 
   const fmtTime = (lang, s) => {
     const h = Number(s.slice(0, 2)); const m = s.slice(3);
     if (lang === 'fr') return `${h}h${m === '00' ? '' : m}`;
-    return `${h % 12 || 12}${m === '00' ? '' : `:${m}`}${h < 12 ? 'am' : 'pm'}`;
+    if (lang === 'en') return `${h % 12 || 12}${m === '00' ? '' : `:${m}`}${h < 12 ? 'am' : 'pm'}`;
+    return `${h}:${m}`;
   };
   // Apostrophes courbes, et espace insécable avant ? ! : ; en français
   const typo = (lang, s) => (lang === 'fr' ? s.replace(/'/g, '’').replace(/ ([?!:;])/g, '\u00a0$1') : s.replace(/'/g, '’'));
-  const t = (lang, key, vars = {}) => typo(lang, text[lang][key] ?? text.fr[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  const t = (lang, key, vars = {}) => typo(lang, text[lang][key] ?? text.en[key] ?? text.fr[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
-  return { text, faq, fmtTime, typo, t };
+
+  // Les langues du site : le français à la racine, les autres sous /en, /nl, /de
+  const langs = ['fr', 'en', 'nl', 'de'];
+  const names = { fr: 'Français', en: 'English', nl: 'Nederlands', de: 'Deutsch' };
+  const locales = { fr: 'fr-FR', en: 'en-GB', nl: 'nl-NL', de: 'de-DE' };
+
+  // Rubriques de la carte : la carte reste en français, seuls les titres et les précisions sont traduits
+  const cats = {
+    nl: {
+      'Les planches': 'Borrelplanken', 'Les salades': 'Salades', 'Les plats chauds et le snacking': 'Warme gerechten en snacks', 'Les burgers': 'Burgers', 'Les viandes': 'Vlees',
+      'Les spécialités savoyardes': 'Savoyaardse specialiteiten', 'Nos spécialités gourmandes': 'Fondue en raclette', 'Les pizzas': "Pizza's", 'Menu enfant': 'Kindermenu', 'Les desserts': 'Desserts',
+      'Les crêpes et gaufres au beurre': 'Crêpes en wafels met roomboter', 'Les glaces artisanales de Savoie': 'Ambachtelijk ijs uit de Savoie',
+      'Servis avec frites et salade': 'Geserveerd met friet en salade', 'Servies avec frites et salade': 'Geserveerd met friet en salade', 'Servies avec salade verte': 'Geserveerd met groene salade',
+      'Uniquement le soir, 2 personnes minimum, prix par personne': "Alleen 's avonds, vanaf 2 personen, prijs per persoon",
+      'Uniquement le midi. Légumes frais, charcuterie tranchée par nos soins': 'Alleen tijdens de lunch. Verse groenten, vleeswaren door ons zelf gesneden',
+      'Jusqu’à 11 ans': 'Tot en met 11 jaar',
+    },
+    de: {
+      'Les planches': 'Wurst- und Käseplatten', 'Les salades': 'Salate', 'Les plats chauds et le snacking': 'Warme Gerichte und Snacks', 'Les burgers': 'Burger', 'Les viandes': 'Fleisch',
+      'Les spécialités savoyardes': 'Savoyer Spezialitäten', 'Nos spécialités gourmandes': 'Fondue und Raclette', 'Les pizzas': 'Pizzen', 'Menu enfant': 'Kindermenü', 'Les desserts': 'Desserts',
+      'Les crêpes et gaufres au beurre': 'Butter-Crêpes und Butterwaffeln', 'Les glaces artisanales de Savoie': 'Handwerklich hergestelltes Eis aus Savoyen',
+      'Servis avec frites et salade': 'Mit Pommes frites und Salat', 'Servies avec frites et salade': 'Mit Pommes frites und Salat', 'Servies avec salade verte': 'Mit grünem Salat',
+      'Uniquement le soir, 2 personnes minimum, prix par personne': 'Nur abends, ab 2 Personen, Preis pro Person',
+      'Uniquement le midi. Légumes frais, charcuterie tranchée par nos soins': 'Nur mittags. Frisches Gemüse, Wurstwaren von uns selbst aufgeschnitten',
+      'Jusqu’à 11 ans': 'Bis 11 Jahre',
+    },
+  };
+  const pickCat = (lang, fr, en) => (lang === 'fr' ? fr : (cats[lang] && cats[lang][fr]) || en || fr) || '';
+  const cat = (lang, c) => ({ title: pickCat(lang, c.title, c.titleEn), note: pickCat(lang, c.note, c.noteEn) });
+  // Textes saisis par le restaurateur en français et en anglais : les autres langues lisent l'anglais
+  const owner = (lang, o) => { const v = o || {}; return (lang === 'fr' ? v.fr : v.en || v.fr) || ''; };
+  const NOTE_FR = 'Pizzas et snacking le midi, fondues et raclette le soir. Crêpes et gaufres toute la journée.';
+  const note = (lang, o) => ((lang === 'nl' || lang === 'de') && (o || {}).fr === NOTE_FR ? text[lang]['hours.note'] : owner(lang, o));
+  const rating = (lang, v) => (lang === 'en' ? String(v).replace(',', '.') : String(v).replace('.', ','));
+
+  return { text, faq, fmtTime, typo, t, langs, names, locales, cat, owner, note, rating };
 });

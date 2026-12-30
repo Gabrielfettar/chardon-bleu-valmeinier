@@ -74,8 +74,12 @@ p { margin: 0 0 1em; }
 .nav a { white-space: nowrap; text-decoration: none; font-weight: 600; font-size: .98rem; padding: .4rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-bottom-color: var(--sable); }
 .top-actions { display: flex; align-items: center; gap: .9rem; }
-.lang { display: inline-block; text-decoration: none; background: none; border: 1.5px solid rgba(255, 255, 255, .5); color: var(--creme); border-radius: 6px; font: 700 .8rem var(--texte); padding: .3rem .55rem; cursor: pointer; }
-.lang:hover { border-color: var(--creme); }
+/* Les langues : quatre codes, celui de la page en cours est encadré */
+.langs { display: inline-flex; align-items: center; gap: .15rem; }
+.langs a { text-decoration: none; font: 700 .8rem var(--texte); padding: .3rem .42rem; border: 1.5px solid transparent; border-radius: 6px; color: var(--creme); opacity: .75; }
+.langs a:hover { opacity: 1; border-color: rgba(255, 255, 255, .5); }
+.langs a[aria-current] { opacity: 1; border-color: rgba(255, 255, 255, .5); }
+.nav .langs a { border-bottom-width: 1.5px; padding: .3rem .42rem; }
 .burger { display: none; background: none; border: 1.5px solid rgba(255, 255, 255, .5); color: var(--creme); border-radius: 6px; font: 700 .9rem var(--texte); padding: .45rem .9rem; cursor: pointer; }
 
 /* Accueil */
@@ -241,6 +245,9 @@ address strong { font: 700 1.45rem/1.2 var(--display); display: block; margin-bo
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--sapin); padding: .5rem 1.25rem 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); }
   .nav.is-open { display: flex; }
   .nav a { padding: .8rem 0; font-size: 1.1rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .nav .langs { padding-top: 1rem; gap: .5rem; }
+  .nav .langs a { font-size: 1rem; padding: .45rem .7rem; border: 1.5px solid rgba(255, 255, 255, .25); }
+  .nav .langs a[aria-current] { border-color: var(--sable); color: var(--sable); }
   .burger { display: inline-flex; }
   .top-actions { margin-left: auto; }
 }

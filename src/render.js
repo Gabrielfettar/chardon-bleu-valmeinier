@@ -16,7 +16,13 @@ const priceNumber = (s) => {
   const m = String(s || '').match(/(\d+)(?:[.,](\d{1,2}))?/);
   return m ? Number(`${m[1]}.${(m[2] || '0').padEnd(2, '0')}`) : null;
 };
-const priceLabel = (lang, n) => (lang === 'fr' ? `${n.toFixed(2).replace('.', ',').replace(',00', '')} €` : `€${n.toFixed(2).replace('.00', '')}`);
+const priceLabel = (lang, n) => {
+  const comma = n.toFixed(2).replace('.', ',').replace(',00', '');
+  if (lang === 'en') return `€${n.toFixed(2).replace('.00', '')}`;
+  return lang === 'nl' ? `€ ${comma}` : `${comma} €`;
+};
+const urlFor = (siteUrl, lang) => (lang === 'fr' ? `${siteUrl}/` : `${siteUrl}/${lang}`);
+const OG_LOCALES = { fr: 'fr_FR', en: 'en_GB', nl: 'nl_NL', de: 'de_DE' };
 const isSupplement = (it) => /^\s*\+/.test(it.price || '') || /suppl[ée]ment/i.test(it.name || '');
 
 function phone(info) {
@@ -53,8 +59,8 @@ function context(site, lang) {
 }
 
 // ───────── Morceaux de page
-const catTitle = (lang, c) => (lang === 'en' && c.titleEn ? c.titleEn : c.title);
-const catNote = (lang, c) => (lang === 'en' && c.noteEn ? c.noteEn : c.note);
+const catTitle = (lang, c) => I.cat(lang, c).title;
+const catNote = (lang, c) => I.cat(lang, c).note;
 
 function menuText(lang, menu) {
   return menu.filter((c) => c.items && c.items.length).map((c) => `<section class="menu-cat"><h3>${esc(catTitle(lang, c))}</h3>${catNote(lang, c) ? `<p class="menu-note">${esc(catNote(lang, c))}</p>` : ''}<ul>${
@@ -64,12 +70,12 @@ function menuText(lang, menu) {
 function menuPages(ctx, info) {
   return (info.menuFiles || []).filter(isImage).map((f, i) => {
     const ours = f.src.startsWith('/img/carte/');
-    const alt = f.label || ctx.t('menu.page', { n: i + 1 });
+    const alt = (ctx.lang === 'fr' && f.label) || ctx.t('menu.page', { n: i + 1 });
     return `<a class="menu-page" href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(ours ? f.src.replace(/\.jpg$/, '-700.jpg') : f.src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${ours ? ' width="700" height="990"' : ''}></a>`;
   }).join('');
 }
 function menuFiles(ctx, info) {
-  return (info.menuFiles || []).filter((f) => !isImage(f)).map((f) => `<a class="btn" href="${esc(f.src)}" target="_blank" rel="noopener">${esc(ctx.lang === 'en' ? ctx.t('menu.file') : (f.label || ctx.t('menu.file')))}</a>`).join('');
+  return (info.menuFiles || []).filter((f) => !isImage(f)).map((f) => `<a class="btn" href="${esc(f.src)}" target="_blank" rel="noopener">${esc((ctx.lang === 'fr' && f.label) || ctx.t('menu.file'))}</a>`).join('');
 }
 function gallery(items) {
   return items.map((g) => `<button class="grid-item" type="button"><img src="${esc(g.thumb || g.src)}" alt="${esc(g.alt || '')}" loading="lazy" decoding="async"></button>`).join('');
@@ -79,7 +85,7 @@ function hoursHeadline(ctx) {
   return esc(ctx.t('hours.everyday', { a: '\u0001', b: '\u0002' })).replace('\u0001', `<strong>${esc(ctx.range.a)}</strong>`).replace('\u0002', `<strong>${esc(ctx.range.b)}</strong>`);
 }
 function hoursWeek(ctx, hours) {
-  const locale = ctx.lang === 'fr' ? 'fr-FR' : 'en-GB';
+  const locale = I.locales[ctx.lang];
   const name = (i, weekday) => { const n = new Intl.DateTimeFormat(locale, { weekday, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + i))).replace('.', ''); return n[0].toUpperCase() + n.slice(1); };
   return hours.week.map((d, i) => {
     const shut = !openDay(d);
@@ -95,7 +101,7 @@ function reviewsText(ctx, info) {
   const rv = info.reviews || {};
   const num = Number(String(rv.googleRating || '').replace(',', '.')) || 0;
   if (!num) return '';
-  const r = ctx.lang === 'fr' ? String(rv.googleRating).replace('.', ',') : String(rv.googleRating).replace(',', '.');
+  const r = I.rating(ctx.lang, rv.googleRating);
   return rv.googleCount ? ctx.t('reviews.google', { r, n: rv.googleCount }) : ctx.t('reviews.googleShort', { r });
 }
 
@@ -137,7 +143,7 @@ function jsonLd(site, ctx, siteUrl, pageUrl) {
     '@context': 'https://schema.org',
     '@graph': [
       restaurant,
-      { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: `${info.name} ${info.byline}`, inLanguage: ['fr', 'en'], publisher: { '@id': `${siteUrl}/#restaurant` } },
+      { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: `${info.name} ${info.byline}`, inLanguage: I.langs, publisher: { '@id': `${siteUrl}/#restaurant` } },
       { '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl, name: ctx.t('meta.title'), inLanguage: lang, isPartOf: { '@id': `${siteUrl}/#website` }, about: { '@id': `${siteUrl}/#restaurant` }, primaryImageOfPage: abs('/img/marmotte-enseigne-1400.jpg') },
       { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, inLanguage: lang, mainEntity: ctx.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
@@ -148,19 +154,22 @@ function jsonLd(site, ctx, siteUrl, pageUrl) {
 function page(template, site, lang, siteUrl) {
   const ctx = context(site, lang);
   const { info, hours, menu } = site;
-  const pageUrl = lang === 'en' ? `${siteUrl}/en` : `${siteUrl}/`;
+  const pageUrl = urlFor(siteUrl, lang);
   const blocks = {
     menuPages: menuPages(ctx, info), menuFiles: menuFiles(ctx, info), menuText: menuText(lang, menu),
     gallery: gallery(site.gallery), hoursHeadline: hoursHeadline(ctx), hoursWeek: hoursWeek(ctx, hours),
-    hoursNote: esc((lang === 'en' && (hours.note || {}).en ? hours.note.en : (hours.note || {}).fr) || ''),
+    hoursNote: esc(I.note(lang, hours.note)),
+    // Une adresse par langue, déclarée aux moteurs ; le sélecteur de langue pour les visiteurs
+    hreflang: [...I.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(siteUrl, l)}">`), `<link rel="alternate" hreflang="x-default" href="${siteUrl}/">`].join('\n'),
+    ogLocales: I.langs.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALES[l]}">`).join('\n'),
+    langs: I.langs.map((l) => `<a href="${l === 'fr' ? '/' : `/${l}`}" hreflang="${l}" lang="${l}" title="${I.names[l]}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join(''),
     address: address(info), footAddress: footAddress(ctx, info), faq: faqHtml(ctx),
     reviews: esc(reviewsText(ctx, info)),
     siteData: `<script type="application/json" id="site-data">${jsonForHtml(site)}</script>`,
     jsonLd: `<script type="application/ld+json">${jsonForHtml(jsonLd(site, ctx, siteUrl, pageUrl))}</script>`,
   };
   const values = {
-    LANG: lang, URL: pageUrl, SITE_URL: siteUrl, OG_LOCALE: lang === 'fr' ? 'fr_FR' : 'en_GB', OG_LOCALE_ALT: lang === 'fr' ? 'en_GB' : 'fr_FR',
-    OTHER_URL: lang === 'fr' ? '/en' : '/', TEL_HREF: ctx.vars.telHref, TEL: lang === 'fr' ? ctx.vars.tel : ctx.vars.telIntl,
+    LANG: lang, URL: pageUrl, SITE_URL: siteUrl, OG_LOCALE: OG_LOCALES[lang], TEL_HREF: ctx.vars.telHref, TEL: lang === 'fr' ? ctx.vars.tel : ctx.vars.telIntl,
     MAPS: info.googleMaps || `https://www.google.com/maps/search/?api=1&query=${info.lat},${info.lng}`,
     REVIEWS_HIDDEN: blocks.reviews ? '' : ' hidden',
   };
@@ -187,7 +196,7 @@ function llmsTxt(site, siteUrl) {
     `- Coordonnées GPS : ${info.lat}, ${info.lng}`,
     `- Téléphone et réservation : ${fr.vars.tel} (depuis l'étranger : ${fr.vars.telIntl})`,
     `- Horaires : ${fr.vars.hours}`,
-    `- Site : ${siteUrl}/ (English: ${siteUrl}/en)`,
+    `- Site : ${siteUrl}/ (English : ${siteUrl}/en, Nederlands : ${siteUrl}/nl, Deutsch : ${siteUrl}/de)`,
     info.googleMaps ? `- Itinéraire Google Maps : ${info.googleMaps}` : null,
     '- Capacité : salle de 45 couverts, grande terrasse chauffée et couverte de 130 places, face aux pistes',
     '- Services : chiens acceptés, matchs retransmis, menu enfant',
@@ -212,4 +221,4 @@ function llmsTxt(site, siteUrl) {
   return lines.filter((l) => l !== null).join('\n');
 }
 
-module.exports = { page, llmsTxt, esc, context };
+module.exports = { page, llmsTxt, esc, context, urlFor };
