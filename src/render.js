@@ -198,7 +198,7 @@ function llmsTxt(site, siteUrl) {
     `- Horaires : ${fr.vars.hours}`,
     `- Site : ${siteUrl}/ (English : ${siteUrl}/en, Nederlands : ${siteUrl}/nl, Deutsch : ${siteUrl}/de)`,
     info.googleMaps ? `- Itinéraire Google Maps : ${info.googleMaps}` : null,
-    '- Capacité : salle de 45 couverts, grande terrasse chauffée et couverte de 130 places, face aux pistes',
+    '- Capacité : salle de 45 couverts, grande terrasse couverte de 130 places, face aux pistes',
     '- Services : chiens acceptés, matchs retransmis, menu enfant',
     '- Paiement : carte bancaire, espèces, Chèques-Vacances, titres-restaurant',
     '- Tenu par Guillaume et Séverine ; cuisine familiale, faite maison',
@@ -214,7 +214,7 @@ function llmsTxt(site, siteUrl) {
     ...fr.faq.flatMap(([q, a]) => ['', `### ${q}`, a]),
     '',
     '## In English',
-    `Le Chardon Bleu by La Marmotte Affamée is a family-run Savoyard restaurant on the snow front of Valmeinier 1800 (Savoie, French Alps), open ${en.vars.hours}. It serves tartiflette, croziflette, cheese fondue, raclette, burgers, salads, lunchtime pizzas, crêpes and waffles. Homemade, family-style cooking. Large heated and covered ski-in, ski-out terrace for 130, dining room for 45, dogs welcome, children's menu. Bookings by phone only: ${en.vars.telIntl}.`,
+    `Le Chardon Bleu by La Marmotte Affamée is a family-run Savoyard restaurant on the snow front of Valmeinier 1800 (Savoie, French Alps), open ${en.vars.hours}. It serves tartiflette, croziflette, cheese fondue, raclette, burgers, salads, lunchtime pizzas, crêpes and waffles. Homemade, family-style cooking. Large covered ski-in, ski-out terrace for 130, dining room for 45, dogs welcome, children's menu. Bookings by phone only: ${en.vars.telIntl}.`,
     ...en.faq.flatMap(([q, a]) => ['', `### ${q}`, a]),
     '',
   ];
