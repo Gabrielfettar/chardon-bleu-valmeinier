@@ -1,7 +1,7 @@
 // Contenu de départ du site. Tout se modifie ensuite depuis l'espace admin (/admin).
 // Les prix de la carte sont volontairement vides : à saisir dans l'admin.
 
-const allDay = () => ({ closed: false, ranges: [{ from: '09:30', to: '22:30' }] });
+const allDay = () => ({ closed: false, ranges: [{ from: '09:00', to: '22:30' }] });
 
 module.exports = {
   info: {

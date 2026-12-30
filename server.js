@@ -88,6 +88,13 @@ if (getSetting('content_version') < 5) {
   setSetting('menu', defaults.menu);
   setSetting('content_version', 5);
 }
+if (getSetting('content_version') < 6) {
+  // Ouverture à 9h (et non 9h30)
+  const hours = getSetting('hours');
+  for (const d of hours.week) for (const g of d.ranges || []) if (g.from === '09:30') g.from = '09:00';
+  setSetting('hours', hours);
+  setSetting('content_version', 6);
+}
 
 // ───────────────────────── Mot de passe admin
 const hashPassword = (pw, salt = crypto.randomBytes(16).toString('hex')) =>
