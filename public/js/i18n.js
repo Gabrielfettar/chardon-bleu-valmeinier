@@ -189,7 +189,7 @@
       ['Où manger une fondue ou une raclette à Valmeinier 1800 ?', 'Au Chardon Bleu, le soir : fondue savoyarde nature, aux morilles, aux cèpes ou aux truffes{fondueFrom}, raclette traditionnelle au fromage de Valloire et reblochonnade. Ces plats sont servis pour 2 personnes minimum.'],
       ['Quels sont les horaires du restaurant ?', 'Le Chardon Bleu est ouvert {hours}. Les pizzas sont servies le midi ; les fondues, la raclette et la reblochonnade le soir ; les crêpes et les gaufres toute la journée.'],
       ['Peut-on venir skis aux pieds ?', 'Oui. Le restaurant est sur le front de neige de Valmeinier 1800 : depuis les pistes, on arrive directement sur la terrasse. La salle, tout en bois, compte 45 couverts.'],
-      ['Y a-t-il une terrasse ?', 'Oui, une grande terrasse couverte, face aux pistes de Valmeinier 1800. Elle compte 130 places : on y mange à l'abri, même quand il neige.'],
+      ['Y a-t-il une terrasse ?', "Oui, une grande terrasse couverte, face aux pistes de Valmeinier 1800. Elle compte 130 places : on y mange à l'abri, même quand il neige."],
       ['Y a-t-il des plats végétariens ?', 'Oui : burger végétarien, pizza végétarienne, pizza Margherita, pizza 4 fromages des sommets et fondue savoyarde nature.'],
       ['Y a-t-il un menu enfant ?', "Oui, jusqu'à 11 ans{kidsPrice} : un sirop à l'eau, un steak haché ou des nuggets avec des frites maison, puis une boule de glace ou une petite mousse au chocolat maison."],
       ['Les chiens sont-ils acceptés ?', 'Oui, les chiens sont les bienvenus.'],
